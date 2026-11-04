@@ -1,0 +1,23 @@
+# Cloudflare Pages reads this from the root of the deployment. Astro copies
+# public/ into dist/ verbatim, so this file is the one that ships.
+
+# track-and-trace is published but unlinked: /prototypes renders it only when
+# ?tt is in the URL. That keeps it off the route for a visitor, and it does
+# nothing about a crawler that reaches the path from a referrer, a shared link
+# or a scan — hence the header. The work is unreleased at Trunkrs, so being
+# absent from search results is the part that matters.
+#
+# Deliberately NOT a robots.txt Disallow: that file is public and would print
+# the path it is hiding. A response header says the same thing to a crawler
+# without naming the route to anyone who asks for /robots.txt.
+#
+# Neither of these is access control. The files are served to anyone holding
+# the URL, and there is no gate here that a Pages Function would provide.
+/prototypes/track-and-trace/*
+  X-Robots-Tag: noindex, nofollow
+
+# The Avaloq design assignment is published but unlinked: reviewers get the
+# URL, and nothing on the site points to it. Same reasoning as above, and the
+# header also covers the thought-process PDF, which can't carry a meta tag.
+/for/avaloq/*
+  X-Robots-Tag: noindex, nofollow

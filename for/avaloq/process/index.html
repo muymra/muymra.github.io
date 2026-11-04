@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Thought process · Retail banking dashboard</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .doc { max-width: 760px; margin: 0 auto; }
+  .doc h2 { font: 600 28px/1.2 var(--display); letter-spacing: -.4px; margin: 56px 0 12px; scroll-margin-top: 16px; }
+  .doc h3 { font: 600 19px/1.3 var(--display); letter-spacing: -.2px; margin: 32px 0 6px; }
+  .doc p, .doc li { font-size: 17px; line-height: 1.65; }
+  .doc p { margin: 0 0 14px; }
+  .doc ul, .doc ol { margin: 0 0 16px; padding-left: 22px; display: grid; gap: 6px; }
+  .doc strong { font-weight: 600; }
+  .doc code { font: 14px/1 ui-monospace, 'Cascadia Mono', Consolas, monospace; background: var(--md-sys-color-surface-container); padding: 2px 5px; border-radius: 4px; }
+  .doc figure { margin: 28px 0; }
+  .doc figure img { display: block; width: 100%; border-radius: 16px; background: var(--md-sys-color-surface-container); }
+  .doc figcaption { font-size: 14px; color: var(--md-sys-color-on-surface-variant); margin-top: 8px; }
+  .doc table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 15px; line-height: 1.5; }
+  .doc th, .doc td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--md-sys-color-outline-variant); }
+  .doc th { font-weight: 600; background: var(--md-sys-color-surface-container-low); }
+  .doc td:first-child { white-space: nowrap; font-weight: 500; }
+  .byline { color: var(--md-sys-color-on-surface-variant); }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 8px; }
+  .toc { margin: 32px 0 0; padding: 20px 24px; border-radius: 20px; background: var(--md-sys-color-surface-container-low); }
+  .toc h2 { font: 600 14px/20px var(--text) !important; letter-spacing: .4px !important; margin: 0 0 8px !important; color: var(--md-sys-color-on-surface-variant); }
+  .toc ol { columns: 2; column-gap: 32px; display: block !important; margin: 0 !important; padding-left: 20px !important; }
+  .toc li { font-size: 15px !important; line-height: 1.8 !important; }
+  .refs { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; margin: 20px 0; }
+  .refs figure { margin: 0 !important; background: var(--md-sys-color-surface-container-low); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+  .refs img { aspect-ratio: 4 / 5; object-fit: contain; padding: 12px; border-radius: 0 !important; }
+  .refs figcaption { padding: 10px 14px 14px; font-size: 13px !important; margin: 0 !important; }
+  .refs figcaption b { display: block; font: 600 14px/1.3 var(--display); color: var(--md-sys-color-on-surface); margin-bottom: 2px; }
+  [id^="appendix-b"] + ul li { font-size: 15px; }
+  .doc .links a { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--md-sys-color-outline); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .doc .links span { display: inline-flex; align-items: center; height: 40px; font-size: 15px; color: var(--md-sys-color-on-surface-variant); }
+  .about { margin: 56px 0 0; padding: 28px 28px 30px; border-radius: 28px; color: #fff; background: var(--brand-gradient); }
+  .about :focus-visible { outline-color: #fff; }
+  .doc .about h2 { margin: 0 0 12px; color: #fff; }
+  .about-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .doc .about p { margin: 0; font-size: 16px; }
+  .doc .about ul.contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .doc .about .contact li { display: flex; gap: 12px; font-size: 15px; line-height: 1.4; }
+  .about .contact span { flex: none; width: 76px; opacity: .85; }
+  .about .contact a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .print-only { display: none !important; }
+  @media (max-width: 720px) { .about-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 599px) { .doc p, .doc li { font-size: 16px; } .toc ol { columns: 1; } .doc td:first-child { white-space: normal; } }
+
+  @page { size: A4; margin: 16mm 17mm 18mm;
+    @bottom-left { content: "Carlo Roderos \00B7  Retail banking dashboard: thought process"; font: 7.5pt Inter, sans-serif; color: #5f6368; }
+    @bottom-right { content: counter(page) " of " counter(pages); font: 7.5pt Inter, sans-serif; color: #5f6368; } }
+  @media print {
+    html { font-size: 10pt; }
+    body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .screen-only { display: none !important; }
+    .print-only { display: block !important; }
+    .doc .about .contact li.print-only { display: flex !important; }
+    .about { margin: 10mm 0 0; padding: 7mm 9mm 8mm; border-radius: 4mm; break-inside: avoid; }
+    .doc .about h2 { font-size: 14pt; margin: 0 0 2.5mm; }
+    .about-grid { gap: 8mm; }
+    .doc .about p { font-size: 9.3pt; line-height: 1.5; }
+    .doc .about .contact li { font-size: 8.8pt; gap: 3mm; }
+    .about .contact span { width: 15mm; }
+    .doc .about .contact a { color: #fff; text-decoration: none; }
+    .wrap { max-width: none; padding: 0; }
+    .doc { max-width: none; }
+    .doc p, .doc li { font-size: 9.8pt; line-height: 1.5; orphans: 3; widows: 3; }
+    .doc p { margin: 0 0 6pt; }
+    .doc ul, .doc ol { gap: 2pt; margin-bottom: 7pt; padding-left: 15pt; }
+    .doc h2 { font-size: 15pt; margin: 16pt 0 5pt; break-after: avoid; }
+    .doc h3 { font-size: 11pt; margin: 10pt 0 3pt; break-after: avoid; }
+    .doc figure { margin: 8pt 0 10pt; break-inside: avoid; }
+    .doc figure img { border-radius: 2.5mm; width: auto; max-width: 100%; max-height: 80mm; }
+    .doc figcaption { font-size: 8pt; margin-top: 3pt; }
+    .doc table { font-size: 8.6pt; margin: 6pt 0 9pt; }
+    .doc th, .doc td { padding: 4pt 6pt; }
+    .doc tr { break-inside: avoid; }
+    .doc a { color: var(--md-sys-color-primary); text-decoration: none; }
+    .cover { border-radius: 4mm; padding: 11mm 10mm 10mm; margin: 0 0 7mm; color: #fff; background: var(--brand-gradient); }
+    .cover .eyebrow { font: 500 9pt/1.3 var(--text); margin: 0 0 3mm; opacity: .9; }
+    .cover h1 { font: 600 26pt/1.05 var(--display); letter-spacing: -.6pt; margin: 0 0 2mm; }
+    .cover .sub { font: 400 13pt/1.3 var(--display); margin: 0 0 6mm; opacity: .95; }
+    .cover .byline { color: #fff; font-size: 9pt; margin: 0; opacity: .9; }
+    .links { gap: 4pt 14pt; margin: 6pt 0 0; font-size: 9.5pt; }
+    .doc .links a, .doc .links span { height: auto; padding: 0; box-shadow: none; font-size: 9.5pt; font-weight: 600; }
+    .links a::after { content: " \2197"; }
+    .toc { margin: 8pt 0 0; padding: 8pt 12pt; border-radius: 3mm; break-inside: avoid; }
+    .toc h2 { font-size: 8.5pt !important; margin-bottom: 3pt !important; }
+    .toc li { font-size: 9pt !important; line-height: 1.55 !important; }
+    [id^="appendix-a"] { break-before: page; }
+    .refs { grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 6pt 0; }
+    .refs figure { border-radius: 2.5mm; break-inside: avoid; }
+    .refs img { height: 46mm; aspect-ratio: auto; padding: 2mm; }
+    .refs figcaption { padding: 2mm 2.5mm 2.5mm; font-size: 6.8pt !important; line-height: 1.35; }
+    .refs figcaption b { font-size: 7.6pt; }
+    [id^="appendix-b"] + ul { display: block; columns: 2; column-gap: 8mm; padding-left: 11pt; }
+    [id^="appendix-b"] + ul li { font-size: 8.2pt; line-height: 1.4; break-inside: avoid; margin-bottom: 2pt; }
+  }
+</style>
+</head>
+<body>
+<header class="band screen-only">
+  <div class="wrap">
+    <div class="topline">
+      <a class="back" href="../index.html"><span class="icon" aria-hidden="true">arrow_back</span>Retail banking dashboard</a>
+      <a class="out" href="https://carloroderos.pages.dev">Portfolio <span class="icon" aria-hidden="true">arrow_outward</span></a>
+    </div>
+    <div class="page-head">
+      <p class="eyebrow">Document</p>
+      <h1>Thought process</h1>
+      <p class="lede">Carlo Roderos · Senior Product/UX Designer assignment, Avaloq · October 2026</p>
+      <div class="links"><a class="btn btn-white" href="carlo-roderos-avaloq-thought-process.pdf" download><span class="icon" aria-hidden="true">download</span>Download the PDF</a></div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <article class="doc">
+    <div class="cover print-only">
+      <p class="eyebrow">Senior Product/UX Designer assignment for Avaloq</p>
+      <h1>Retail banking dashboard</h1>
+      <p class="sub">Thought process</p>
+      <p class="byline">Carlo Roderos · October 2026</p>
+    </div>
+    <h2 id="summary">Summary</h2>
+<p>A web dashboard where retail customers review their recent transactions and reach their three most used features. Transactions come first: one list per account with pending payments labelled, a detail pane, and an explanation only where an amount needs one. Quick links are three pins the customer chooses, plus the features they used recently. The design is built on Material Design 3 Expressive, with Avaloq’s brand run through Google’s colour tools, and it targets WCAG 2.2 AA. Beyond the Figma prototype, I built it as a live, coded dashboard.</p>
+<figure><img src="img/hero.jpg" alt="The dashboard on desktop and phone"><figcaption>The dashboard on desktop and phone</figcaption></figure>
+<p class="links"><a href="https://www.figma.com/proto/KvKTDdFoRi2fzb9CwdjAWK/Avaloq---Roderos--Carlo?node-id=2018-15&amp;p=f&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=2018%3A15&amp;show-proto-sidebar=1&amp;page-id=0%3A1">Figma prototype</a><a href="https://www.figma.com/design/KvKTDdFoRi2fzb9CwdjAWK/Avaloq---Roderos--Carlo?node-id=0-1">Figma file</a><a href="../app/index.html">Live dashboard and everything else</a></p>
+<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">Contents</h2><ol><li><a href="#the-brief">The brief</a></li><li><a href="#how-i-read-it">How I read it</a></li><li><a href="#assumptions">Assumptions</a></li><li><a href="#how-i-worked">How I worked</a></li><li><a href="#research">Research</a></li><li><a href="#principles">Principles</a></li><li><a href="#key-decisions">Key decisions</a></li><li><a href="#iterations">Iterations</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#material-design-3-mapping">Material Design 3 mapping</a></li><li><a href="#prototype-and-live-app">Prototype and live app</a></li><li><a href="#trade-offs-and-next-steps">Trade-offs and next steps</a></li><li><a href="#appendix-a-dashboard-references">Appendix A: dashboard references</a></li><li><a href="#appendix-b-sources">Appendix B: sources</a></li></ol></nav>
+<h2 id="the-brief">The brief</h2>
+<p>Design a web banking dashboard where retail customers can review their recent transactions and bookmark or create quick links to their three most used features. It has to use Material Design 3 components, follow M3’s guidelines and meet WCAG. I had 48 hours to deliver a Figma prototype and this document.</p>
+<p>The brief asks for something intuitive, cohesive, modern and accessible. I used those four words as my checklist every time I reviewed a version.</p>
+<h2 id="how-i-read-it">How I read it</h2>
+<p>The brief has two jobs. Reviewing transactions is the main one, because the brief starts with how long that takes today. Quick links come second. Both share one screen, so the quick links can’t push the transactions below the fold on a normal laptop.</p>
+<p>“Bookmark or create quick links” could mean the customer picks them, or the bank suggests them from use. I did both: three pinned features the customer controls, and a row of recently used features that fills itself.</p>
+<p>Retail customers aren’t advisors. That meant comfortable spacing, plain language, and none of the banking terms people have to look up, like “value date”.</p>
+<p>For M3 I took “components and guidelines” to mean the component set, M3’s colour, type and shape tokens, and its layout breakpoints. The brief doesn’t name a WCAG level, so I aimed for the current one, WCAG 2.2 AA.</p>
+<h2 id="assumptions">Assumptions</h2>
+<p>The brief doesn’t name a bank. I assumed a retail bank running on Avaloq, and based the visual design on Avaloq’s own brand.</p>
+<ul><li>Avaloq serves banks in many countries, so the design isn’t tied to one market. The sample data needed one to make the details real, and I picked Switzerland, Avaloq’s home market: CHF, the apostrophe as thousands separator (CHF 4’342.65), Swiss IBANs, TWINT, QR-bills and eBill. Numbers are formatted through the browser’s locale tools, so another market swaps in its own conventions.</li><li>The interface is in English.</li><li>Web first. I designed at 1440px wide and made it work down to 320px phones.</li><li>Light theme only. The final Figma file has to work on a free Figma account, and the free tier doesn’t support variable modes, which a light and dark theme switch needs.</li><li>The sample customer, Lena Meier, has a private account, a savings account and a Visa card. The merchants are Swiss and the balances add up.</li><li>Out of scope: login, the payment flows behind each quick link, and the settings and statements behind the menus.</li></ul>
+<h2 id="how-i-worked">How I worked</h2>
+<p>I directed AI agents (Claude Code) for most of the legwork, which is how I normally work. They ran the research sweeps, generated the colour tokens with Google’s own Material colour utilities, and built each direction as a clickable page in real code, so I could judge it in a browser instead of as a static frame.</p>
+<p>The decisions stayed with me: which direction to pursue, basing it on Avaloq’s brand, and what to cut. Every change in the iterations below started from something I didn’t like on screen.</p>
+<p>I didn’t take the output on trust. Every research finding came with a source and a note on whether it was seen on the page or inferred, and a sample was re-checked against the original pages. The agents measured every text colour pair for contrast, ran axe-core audits, and tested the pages at 320px wide and by keyboard. I reviewed the results and the screenshots before anything changed.</p>
+<h2 id="research">Research</h2>
+<p>Fintech is new to me, so treat this as a first look. I had AI agents do the reading in four areas: fintech design showcases, banks’ help pages, quick-link patterns in other products, and the current M3 documentation. They came back with findings and sources, laid out my options, and I chose what to act on.</p>
+<p>My other reference is my own use, as a customer, of Philippine banking and wallet apps: GCash, Maya, Metrobank, BDO, UnionBank and UNO Digital Bank. I like the ones with a clean hierarchy, the functions I use most near the top, and QR scanning a tap away. What I dislike is just as consistent: ads, tiles I can’t rearrange, sections that sit empty, and a steady stream of popups, reminders and news.</p>
+<p>The dashboard follows from both lists. There are no promotions or popups, and the only movement is the hero gradient, which can be paused. The quick links sit right under the balance, and the customer chooses them. An empty state always says what to do next, and paying a QR-bill is one of the sample customer’s pinned features.</p>
+<h3 id="fintech-design-right-now">Fintech design right now</h3>
+<p>Across 2025 and 2026 fintech work on Awwwards and SiteInspire, the common look was near-black with one neon accent. The work that holds up in shipped products is calmer: one accent colour, the balance as the main element with a timestamp, and explanations next to the numbers they explain. That’s the direction I took.</p>
+<h3 id="how-banks-show-transactions">How banks show transactions</h3>
+<p>From the help pages of ING, N26, Wise, Monzo, Capital One, Chase, ZKB and UBS:</p>
+<ul><li>Pending and booked payments sit in one list, and pending ones are labelled. Banks warn that a pending amount can still change, for example a fuel hold, a tip or a currency conversion.</li><li>The home screen shows a short recent list with a “see all” link to the full history.</li><li>Actions live in the transaction detail, with disputes at the bottom.</li><li>The edge cases repeat across banks: holds that change, refunds that arrive as a separate credit, declined payments, foreign currency, and merchants that bill under a different name.</li></ul>
+<p>One finding changed how I handled amounts. A VoiceOver user’s banking app didn’t read the minus sign on a credit balance, so they thought they owed the money and paid it again. That’s why every amount in this design is also written out for screen readers, sign included.</p>
+<p>The agents also collected screenshots of real dashboards from the banks’ own pages, from Monzo, NatWest, N26, Starling and Capital One, plus the Philippine apps I use. They’re in the appendix.</p>
+<h3 id="quick-links-in-other-products">Quick links in other products</h3>
+<ul><li>NatWest offers up to three shortcuts, and they can be reordered with arrow buttons as well as by dragging.</li><li>U.S. Bank separates “quick tasks” (actions) from “shortcuts” (places to go).</li><li>Browser new-tab pages solve the same problem. Firefox leaves pinned sites out of its most-visited row, so nothing shows twice. I used the same rule for pinned and recently used features.</li></ul>
+<p>For defaults I asked for usage data. The closest the agents found is a 2023 Bitkom survey of 1,002 people in Germany: 94% said they use online banking to check their balance, 94% for transfers, 84% for standing orders and 47% to manage cards. A 2025 Chase study of 2,000 Americans adds person-to-person payments, which 67% had used. There was no feature-level data for Switzerland. The dashboard already shows the balance, so a new customer’s defaults are Send money, Standing orders and Card settings.</p>
+<h3 id="where-material-design-3-is-now">Where Material Design 3 is now</h3>
+<ul><li>M3 Expressive, from May 2025, added button groups, the FAB menu, an expanded navigation rail, more corner sizes, shape morphing and spring motion.</li><li>M3 has no data table component, so transactions are a list.</li><li>The navigation drawer and segmented buttons are no longer recommended. The expanded rail and the connected button group replace them.</li><li>Layouts follow five breakpoints: compact under 600, medium to 839, expanded to 1199, large to 1599 and extra-large above.</li><li>Google’s Material Web components are in maintenance mode, and Expressive isn’t built for the web. The components in the live app are built by hand to the M3 spec.</li></ul>
+<p>This only scratches the surface. Before going further I’d want to test it with Avaloq’s product people and with real customers.</p>
+<h2 id="principles">Principles</h2>
+<p>Five rules came out of the research and my own use of banking apps. The decisions that follow each go back to one of them.</p>
+<ol><li><strong>Transactions come first.</strong> Reviewing them is the main job, so everything above the list has to earn its space. This rule drove most of the streamlining.</li><li><strong>Explain an amount only when it needs it.</strong> A fuel hold, a refund or a declined payment gets a short explanation next to the figure. A normal payment gets none, because an explanation on everything would be noise.</li><li><strong>The customer decides what’s quick.</strong> Three pins they choose, plus recently used features that fill in by themselves. Nothing is fixed, and nothing shows twice.</li><li><strong>Calm by default.</strong> One brand blue, accents kept rare, no promotions or popups. The only motion is the hero gradient, and it can be paused.</li><li><strong>Every number works for everyone.</strong> Local number formats on screen, the sign and currency spoken in full for screen readers, and every colour pair measured for contrast.</li></ol>
+<h2 id="key-decisions">Key decisions</h2>
+<h3 id="page-structure">Page structure</h3>
+<p>From the top: the selected account’s balance, the quick links, then the recent transactions, with the transaction detail in a side pane (M3’s list-detail layout). The balance leads because checking it is what most people do, 94% in the Bitkom survey. The quick links stay one short row, so the transactions start on the first screen: on a 1440px laptop the heading sits 588px down, against about 860px before I streamlined the page. The newest transaction opens by default.</p>
+<h3 id="quick-links">Quick links</h3>
+<p>Three tiles the customer pins, then a row of recently used features that fills in by itself and leaves out anything already pinned. New customers start with Send money, Standing orders and Card settings, the most used features in the Bitkom data after the balance. Editing happens in a sheet. Pins move with up and down buttons instead of dragging (WCAG 2.5.7), every change is announced to screen readers, and pinning a fourth feature asks which one it should replace.</p>
+<h3 id="transactions">Transactions</h3>
+<p>The selected account’s last seven days, newest first and grouped by day, with pending payments labelled in the same list. Rows show merchant, category, time and amount, and the filters are All, Money out and Money in. The detail adds the date, the masked card and the statement text, plus the actions. The statement text is set in a monospace font because it’s the raw line the card network sends, the one on a paper statement and the one support asks you to read out, so it shouldn’t look like the cleaned-up merchant name above it. The actions are: add a receipt, change the category, split, copy the details or report a problem. Only a changed fuel hold, a refund and a declined payment get an “About this amount” explanation. Screen readers hear every amount in full, like “minus 38.65 Swiss francs”.</p>
+<h3 id="spending-and-categories">Spending and categories</h3>
+<p>Changing a category needs somewhere it counts, so Spending got a navigation slot. It replaced Documents to stay within M3’s limit of five destinations. It shows category totals and payments for the selected account and the rules created by “also for future payments”, and customers can add their own categories there.</p>
+<h3 id="accounts">Accounts</h3>
+<p>The hero shows one account at a time, and its name opens a picker with every account and card: a dialog on desktop, a bottom sheet on phones. What the hero shows adapts to the account: available and pending for a current account, the balance for savings, and spending, limit and due date for a card. Two earlier versions put the accounts beside the hero, which broke with more than two accounts and crowded the phone layout. The picker costs a tap, and six accounts fit in the space of one.</p>
+<h3 id="from-avaloq-s-brand-to-m3-tokens">From Avaloq’s brand to M3 tokens</h3>
+<p>Avaloq’s stylesheet uses its blue (#004893) 159 times and each accent colour about three times, so the blues carry this interface. I fed Avaloq’s blues and red into Google’s Material colour utilities, which generate every M3 colour role at all three contrast levels. Then I cooled the neutral greys, which came out slightly pink, and kept turquoise for money coming in.</p>
+<p>Avaloq’s typeface, Unica 77, isn’t in Figma’s free fonts. Inter Tight was the closest free match, with Inter for body text. Shapes follow M3 Expressive.</p>
+<h3 id="motion">Motion</h3>
+<p>The hero’s gradient drifts slowly to give the brand some life, with a pause button beside it, because WCAG 2.2.2 asks for a way to stop anything that moves by itself for more than five seconds. All other motion is feedback: sheets and dialogs slide or fade in, the pinned tiles’ corner springs on hover, and the filter buttons change shape when selected, using M3 Expressive’s spring motion. When the system asks for reduced motion, all of it stops.</p>
+<h3 id="responsive">Responsive</h3>
+<p>The layout follows M3’s breakpoints. From 1200px the transaction detail sits in a side pane and the navigation rail shows its labels. Between 840 and 1199 the pane narrows and the rail collapses to icons. Below 840 there is one column, and a transaction opens full screen with a back button. Below 600 the rail becomes a navigation bar at the bottom, Move money floats above it, sheets and pickers open from the bottom, and recently used features scroll sideways as 48px targets. At 320px nothing scrolls sideways.</p>
+<h2 id="iterations">Iterations</h2>
+<h3 id="round-1-three-directions">Round 1: three directions</h3>
+<p>I started with three directions on the same dashboard, each with its colours generated from one seed colour. A was warm paper, with brass and a serif for the numbers. B was M3 Expressive in indigo. C was a high-contrast teal. A felt human but not trustworthy enough for a bank. B felt right, though its cookie-shaped icon backgrounds looked like M3’s defaults. C was clear, and the most conservative of the three.</p>
+<figure><img src="img/round1.jpg" alt="Round 1: directions A, B and C"><figcaption>Round 1: directions A, B and C</figcaption></figure>
+<h3 id="round-2-avaloq-s-brand">Round 2: Avaloq’s brand</h3>
+<p>I reworked A and B with Avaloq’s colours and a sans serif: A2 stays close to the brand site, B2 keeps the expressive structure. I chose B2. Smaller rounds followed. Thin column lines on the hero read as rendering errors, so they went, along with a hairline above the pin numbers. Turquoise was cut back to money coming in, and the off-white became cooler.</p>
+<figure><img src="img/round2.jpg" alt="Round 2: A2 and B2"><figcaption>Round 2: A2 and B2</figcaption></figure>
+<h3 id="streamlining">Streamlining</h3>
+<p>Then I reviewed B2 against the brief’s four words and cut what the main job didn’t need: the IBAN and booked balance in the hero, the hint lines, numbers and counter on the pins, the timestamps on recently used features, the repeated status and category in the detail, a Pending filter, and a red notification dot. The transactions moved from about 860px to 588px from the top.</p>
+<figure><img src="img/before-after.jpg" alt="Before and after streamlining"><figcaption>Before and after streamlining</figcaption></figure>
+<h3 id="questions-that-changed-the-design">Questions that changed the design</h3>
+<p>Some changes came from asking how the design would hold up. “What if someone has more than two accounts?” led to the account picker. “What do Add receipt and Change category actually do?” led to making them work, which raised where categories live, and that became the Spending page.</p>
+<h2 id="accessibility">Accessibility</h2>
+<p>I aimed for WCAG 2.2 AA. These are the criteria the design had to work hardest for.</p>
+<table><thead><tr><th scope="col">Criterion</th><th scope="col">How the design meets it</th></tr></thead><tbody><tr><td>1.4.1 Use of colour</td><td>Money in and out always carries a sign, and every status has a text label. Colour is never the only cue.</td></tr><tr><td>1.4.3 Contrast</td><td>Every text colour pair measures 4.5:1 or more. White text on the moving hero stays at 5.8:1 or more at every point of the animation.</td></tr><tr><td>1.4.10 Reflow</td><td>Works at 320px wide without sideways scrolling.</td></tr><tr><td>2.1.1 Keyboard</td><td>Everything works by keyboard. Arrow keys move through menus and the account picker, and Escape closes them.</td></tr><tr><td>2.2.2 Pause, stop, hide</td><td>The drifting hero has a pause button and stops when the system asks for reduced motion.</td></tr><tr><td>2.4.7 Focus visible</td><td>A 3px focus ring, M3’s spec. Focus moves into each dialog and back to the button that opened it.</td></tr><tr><td>2.5.7 Dragging movements</td><td>Pins are reordered with up and down buttons.</td></tr><tr><td>2.5.8 Target size</td><td>Nothing is smaller than 24px, and touch layouts use M3’s 48px.</td></tr><tr><td>4.1.3 Status messages</td><td>Pin changes, account switches and new payments are announced without moving focus.</td></tr></tbody></table>
+<p>Amounts get extra care beyond the checklist: screen readers hear “minus 38.65 Swiss francs” and “ending in 4821”, never a bare sign or a row of bullets.</p>
+<figure><img src="img/tab-order.jpg" alt="The tab order on Home, from the accessibility notes in the Figma file, with 14 numbered tab stops"><figcaption>The tab order on Home, from the accessibility notes in the Figma file. Each number marks the first control in a group, listed below.</figcaption></figure>
+<table><thead><tr><th scope="col">Stop</th><th scope="col">What gets focus</th></tr></thead><tbody><tr><td>1</td><td>Move money</td></tr><tr><td>2</td><td>Navigation: Home, Accounts, Payments, Cards, Spending</td></tr><tr><td>3</td><td>Search</td></tr><tr><td>4</td><td>Notifications</td></tr><tr><td>5</td><td>Profile and settings</td></tr><tr><td>6</td><td>Account switch, which opens the account picker</td></tr><tr><td>7</td><td>Pause background animation</td></tr><tr><td>8</td><td>Edit quick links</td></tr><tr><td>9</td><td>Pinned quick links, in the order the user set</td></tr><tr><td>10</td><td>Recently used features</td></tr><tr><td>11</td><td>See all transactions</td></tr><tr><td>12</td><td>Transaction filters: All, Money out, Money in</td></tr><tr><td>13</td><td>Transactions, newest first</td></tr><tr><td>14</td><td>Actions on the selected transaction: Add receipt, Change category, More actions, Report a problem</td></tr></tbody></table>
+<p>What was tested: axe-core audits with no violations at desktop and phone width, with every sheet, dialog and menu open; a contrast measurement of every colour pair; the 320px reflow; and a script that checked the tab order and every control’s accessible name.</p>
+<p>What wasn’t: a pass with a real screen reader such as NVDA or VoiceOver, and testing with people who rely on assistive technology. Both come before anything ships.</p>
+<h2 id="material-design-3-mapping">Material Design 3 mapping</h2>
+<p>Every part of the interface is an M3 component, styled with M3 tokens: colour roles, the type scale, the shape scale including Expressive’s larger corners, elevation levels and state layers.</p>
+<table><thead><tr><th scope="col">Component</th><th scope="col">Where</th></tr></thead><tbody><tr><td>Navigation rail (expanded, Expressive)</td><td>Main navigation on desktop; collapses to icons below 1200px</td></tr><tr><td>Navigation bar</td><td>Main navigation on phones</td></tr><tr><td>Extended FAB</td><td>Move money</td></tr><tr><td>Search bar</td><td>Top bar</td></tr><tr><td>Menus</td><td>Notifications, profile, More actions on a transaction</td></tr><tr><td>Cards</td><td>Account hero, pinned quick links, Spending summary</td></tr><tr><td>Lists</td><td>Transactions, account picker, the edit sheet, Spending categories</td></tr><tr><td>Assist chips</td><td>Recently used features, transaction actions</td></tr><tr><td>Connected button group (Expressive)</td><td>Transaction filters</td></tr><tr><td>Dialogs</td><td>Account picker, change category, split payment, report a problem, add category</td></tr><tr><td>Side sheet and bottom sheet</td><td>Edit quick links; pickers on phones</td></tr><tr><td>Snackbar</td><td>Confirmations, with Undo where it makes sense</td></tr><tr><td>Switch, radio buttons, checkboxes, text field</td><td>Inside the dialogs</td></tr></tbody></table>
+<p>M3 has no data table, so transactions are a list. The navigation drawer and segmented buttons are no longer recommended, so the expanded rail and the connected button group replace them.</p>
+<h2 id="prototype-and-live-app">Prototype and live app</h2>
+<p>The Figma file is one page: the mini design system, the desktop and phone screens, the prototype flows and the accessibility annotations. The components are built to M3’s spec inside the file, named after their M3 counterparts, instead of linked from Google’s M3 Design Kit. That keeps the file self-contained, with no libraries and one light theme, so it opens fully on a free Figma account.</p>
+<p>A Figma prototype doesn’t remember what you did, so each flow is wired screen by screen:</p>
+<ol><li>Review transactions: every payment opens its details, under All, Money out and Money in, including the fuel hold’s explanation.</li><li>Switch accounts from the hero.</li><li>Edit quick links: move a pin, replace one when all three slots are full, or unpin one and see the empty slot on Home.</li><li>Act on a payment: change its category, add a receipt, split it, copy its details or report a problem.</li><li>Open notifications and the profile menu from the top bar.</li><li>On the phone: open any payment full screen, and edit quick links in a bottom sheet.</li></ol>
+<p>They sit in two prototype flows, Desktop and Phone, both starting on Home. A caption above each row of screens says what to click. The transaction actions are wired on one payment, the Migros one that’s selected when Home opens.</p>
+<figure><img src="img/prototype.jpg" alt="In the Figma prototype: replacing a pin when all three slots are full, on desktop and on a phone"><figcaption>In the Figma prototype: replacing a pin when all three slots are full, on desktop and on a phone</figcaption></figure>
+<p>The live dashboard does what the prototype only shows. Pins, accounts, filters, the transaction actions and Spending all work, changes are announced to screen readers, and the layout adapts from wide screens down to 320px. A small demo menu switches the pins, the number of accounts, M3’s contrast level and the motion. Google’s Material Web components are in maintenance mode and don’t include Expressive, so every component in it is built by hand to the M3 spec, on the same tokens as the Figma file.</p>
+<h2 id="trade-offs-and-next-steps">Trade-offs and next steps</h2>
+<p>What I gave up:</p>
+<ul><li>Other accounts’ balances are a tap away in the picker, not visible at a glance.</li><li>Transactions are shown one account at a time. There’s no combined feed across accounts, which Monzo moved to on its new home screen.</li><li>On a smaller laptop the first transactions sit just below the fold. The hero could shrink further, at some cost to the brand moment.</li><li>Light theme only. The colour tokens are generated, so a dark scheme is one more run of the same tool.</li><li>Hand-built M3 Expressive components are components the engineering team would have to maintain.</li></ul>
+<p>What I’d do next:</p>
+<ol><li>Test with five retail customers on two tasks: find and understand a recent payment, and set up three quick links.</li><li>Test with a screen reader and with people who rely on assistive technology.</li><li>Add a combined view across accounts and make search actually search.</li><li>Grow Spending into trends and budgets, which is where categories start to pay off.</li><li>Sit down with Avaloq’s product people about real data: how pending holds, categories and merchant names arrive from the core banking system.</li></ol>
+<h2 id="appendix-a-dashboard-references">Appendix A: dashboard references</h2>
+<p>Screenshots from banks’ own blogs, help pages and App Store listings, and the Philippine apps I use. Collected 22 October 2026.</p>
+<div class="refs">
+<figure><img src="img/refs/monzo-01.jpg" alt="Monzo home"><figcaption><b>Monzo home</b> Account card on top, then one activity list across all accounts. Nov 2023. <a href="https://monzo.com/blog/the-new-and-improved-home-screen">Source</a></figcaption></figure>
+<figure><img src="img/refs/monzo-02.jpg" alt="Monzo: edit home"><figcaption><b>Monzo: edit home</b> Toggle and reorder what home shows. Nov 2023. <a href="https://monzo.com/blog/the-new-and-improved-home-screen">Source</a></figcaption></figure>
+<figure><img src="img/refs/natwest-shortcuts.jpg" alt="NatWest shortcuts"><figcaption><b>NatWest shortcuts</b> A shortcuts widget with up to three shortcuts. Aug 2025. <a href="https://www.natwest.com/banking-with-natwest/natwest-app/appnews.html">Source</a></figcaption></figure>
+<figure><img src="img/refs/natwest-quicklinks.jpg" alt="NatWest account quick links"><figcaption><b>NatWest account quick links</b> Payments, statements and card management from the account. Aug 2025. <a href="https://www.natwest.com/banking-with-natwest/natwest-app/appnews.html">Source</a></figcaption></figure>
+<figure><img src="img/refs/natwestgroup-widgets.jpg" alt="NatWest widgets"><figcaption><b>NatWest widgets</b> Widgets, account spending and account cards. Apr 2025. <a href="https://www.natwestgroup.com/news-and-insights/latest-stories/ai-and-data/2025/apr/personalising-mobile-banking-putting-customers-at-the-centre-of-.html">Source</a></figcaption></figure>
+<figure><img src="img/refs/n26-web.jpg" alt="N26 web app"><figcaption><b>N26 web app</b> Desktop transactions grouped by day under the balance. <a href="https://n26.com/en-eu/webapp">Source</a></figcaption></figure>
+<figure><img src="img/refs/starling-web.jpg" alt="Starling online banking"><figcaption><b>Starling online banking</b> Desktop balance, spending and a searchable feed. Oct 2020. <a href="https://www.starlingbank.com/blog/introducing-online-banking-for-personal-customers/">Source</a></figcaption></figure>
+<figure><img src="img/refs/capitalone-activity.jpg" alt="Capital One transaction detail"><figcaption><b>Capital One transaction detail</b> Merchant, map, contact details and Report a problem. <a href="https://www.capitalone.com/digital/tools/mobile/">Source</a></figcaption></figure>
+<figure><img src="img/refs/monzo-03.jpg" alt="Monzo spotlights"><figcaption><b>Monzo spotlights</b> Summary tiles above the account card. Nov 2023. <a href="https://monzo.com/blog/the-new-and-improved-home-screen">Source</a></figcaption></figure>
+<figure><img src="img/refs/gcash-dashboard.jpg" alt="GCash"><figcaption><b>GCash</b> Balance, a fixed grid of services and a promotion. Oct 2026. <a href="https://apps.apple.com/ph/app/gcash/id520020791">Source</a></figcaption></figure>
+<figure><img src="img/refs/metrobank-1.jpg" alt="Metrobank"><figcaption><b>Metrobank</b> Accounts, then a shortcuts grid. Sep 2026. <a href="https://apps.apple.com/ph/app/id1536081176">Source</a></figcaption></figure>
+<figure><img src="img/refs/unionbank-2.jpg" alt="UnionBank"><figcaption><b>UnionBank</b> Accounts as stacked colour cards. Oct 2026. <a href="https://apps.apple.com/ph/app/id1242291412">Source</a></figcaption></figure>
+<figure><img src="img/refs/uno-3.jpg" alt="UNO Digital Bank"><figcaption><b>UNO Digital Bank</b> Balance with recent transactions right below. Jul 2026. <a href="https://apps.apple.com/ph/app/id1622000247">Source</a></figcaption></figure>
+<figure><img src="img/refs/maya-home.jpg" alt="Maya"><figcaption><b>Maya</b> Wallet balance and a service grid. 2022. <a href="https://www.maya.ph/maya-updates">Source</a></figcaption></figure>
+</div>
+<h2 id="appendix-b-sources">Appendix B: sources</h2>
+<ul><li><a href="https://www.avaloq.com/">Avaloq homepage and stylesheet (brand colours, typeface)</a></li><li><a href="https://www.bitkom.org/Presse/Presseinformation/Aeltere-entdecken-das-Online-Banking">Bitkom, Ältere entdecken das Online-Banking, 2 May 2023</a></li><li><a href="https://media.chase.com/news/chase-dba-study">Chase, Digital Banking Attitudes Study, 9 Jun 2025</a></li><li><a href="https://www.ing.de/hilfe/zahlungsverkehr/ueberweisen/umsaetze/">ING Germany, Umsätze (pending and booked)</a></li><li><a href="https://support.n26.com/en-eu/security/transaction-dispute/how-to-dispute-a-transaction">N26, How to dispute a transaction</a></li><li><a href="https://wise.com/help/articles/2935784">Wise, pending and completed transactions</a></li><li><a href="https://monzo.com/blog/how-we-unified-our-customers-activity-on-the-new-home-screen">Monzo, How we unified our customers’ activity on the new home screen, Jan 2024</a></li><li><a href="https://www.capitalone.com/help-center/checking-savings/find-transaction/">Capital One, Find a transaction</a></li><li><a href="https://www.chase.com/personal/checking/overdraft-services/how-transactions-post">Chase, How transactions post</a></li><li><a href="https://www.zkb.ch/de/hilfe/skf/buchungen-suchen-mobile-banking.html">ZKB, Buchungen suchen</a></li><li><a href="https://www.ubs.com/ch/en/help/e-banking/account-movements.html">UBS, Account movements in e-banking</a></li><li><a href="https://www.natwest.com/support-centre/banking-from-home/how-to-use-the-mobile-app/what-is-the-widgets-feature.html">NatWest, What is the widgets feature</a></li><li><a href="https://www.usbank.com/customer-service/knowledge-base/KB0237707.html">U.S. Bank, Quick tasks and shortcuts</a></li><li><a href="https://github.com/mozilla-firefox/firefox/blob/main/browser/components/extensions/parent/ext-topSites.js">Firefox source, top sites (pinned sites removed from history)</a></li><li><a href="https://www.applevis.com/forum">AppleVis forum, VoiceOver user report on a banking app reading a balance without its minus sign, 17 Sep 2025</a></li><li><a href="https://m3.material.io/components">Material Design 3: components</a></li><li><a href="https://m3.material.io/styles/color/roles">Material Design 3: colour roles</a></li><li><a href="https://m3.material.io/styles/typography">Material Design 3: typography</a></li><li><a href="https://m3.material.io/styles/shape">Material Design 3: shape</a></li><li><a href="https://m3.material.io/foundations/layout/breakpoints">Material Design 3: breakpoints</a></li><li><a href="https://m3.material.io/develop/web">Material Design 3: Material Web (maintenance mode)</a></li><li><a href="https://github.com/material-foundation/material-color-utilities">Material colour utilities (Google)</a></li><li><a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a></li><li><a href="https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html">WCAG 2.2 Understanding: Pause, Stop, Hide</a></li><li><a href="https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html">WCAG 2.2 Understanding: Dragging Movements</a></li><li><a href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html">WCAG 2.2 Understanding: Status Messages</a></li><li><a href="https://www.awwwards.com/">Awwwards and SiteInspire (fintech showcases, 2025 to 2026)</a></li></ul>
+<section class="about" aria-labelledby="about-me">
+<h2 id="about-me">About me</h2>
+<div class="about-grid">
+<p>I’m Carlo Roderos, a product designer in Manila with 20 years across UI/UX, visual design and design systems. For the last ten I’ve worked remotely with B2B SaaS teams on European hours. At Trunkrs I designed the merchant platform, the consumer tracking app and the tools dispatch runs on, and I own the design system under all three. I design by building: requirements become prototypes in real code, often by directing AI coding agents, which is how this assignment was made.</p>
+<ul class="contact">
+<li><span>Email</span><a href="mailto:croderos@gmail.com">croderos@gmail.com</a></li>
+<li class="print-only"><span>Phone</span><a href="tel:+639175615561">+63 917 561 5561</a></li>
+<li><span>Portfolio</span><a href="https://carloroderos.pages.dev">carloroderos.pages.dev</a></li>
+<li><span>LinkedIn</span><a href="https://www.linkedin.com/in/rcroderos">linkedin.com/in/rcroderos</a></li>
+<li><span>Based in</span>Manila, Philippines</li>
+</ul>
+</div>
+</section>
+  </article>
+</main>
+<footer class="site wrap screen-only">
+  <div class="row">
+    <p>Concept work for a design assignment. Not affiliated with Avaloq or any bank shown here.</p>
+    <nav aria-label="Site"><a href="../index.html">Back to the overview</a><a href="https://carloroderos.pages.dev">Portfolio</a></nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Direction B2 · Avaloq expressive</title>
+<link rel="stylesheet" href="assets/shared.css">
+<link rel="stylesheet" href="assets/layout.css">
+<link rel="stylesheet" href="assets/tokens-b2.css">
+<link rel="stylesheet" href="assets/tokens-b2-medium.css">
+<link rel="stylesheet" href="assets/tokens-b2-high.css">
+<style>
+  /* B2: M3 Expressive on Avaloq core colours (Tonal Spot with brand blue, light blue and mid blue
+     #0084d5 as primary, secondary and tertiary). Emphasized weights in Inter Tight. The hero reuses the
+     black-navy-teal gradient of avaloq.com's hero. Pinned tiles are numbered slots whose
+     top-right corner morphs square on hover, instead of an icon in a library shape. */
+  :root {
+    --icon-family: 'Material Symbols Rounded';
+    --md-ref-typeface-brand: 'Inter Tight', 'Inter', system-ui, sans-serif;
+    --md-ref-typeface-plain: 'Inter', system-ui, sans-serif;
+    --md-ref-typeface-figure: 'Inter Tight', 'Inter', system-ui, sans-serif;
+    --card-shape: var(--md-sys-shape-corner-extra-large);
+    --hero-shape: var(--md-sys-shape-corner-extra-large);
+    --fab-shape: var(--md-sys-shape-corner-large-increased);
+  }
+  .display-medium, .display-small, .headline-small, .title-large { font-weight: 600; letter-spacing: -0.5px; }
+  .title-medium { font-weight: 700; }
+  .hero { background: linear-gradient(160deg, #000 0%, var(--md-custom-color-brand-deep) 35%, var(--md-custom-color-brand) 72%, #0b5f74 100%);
+    color: var(--md-custom-color-on-brand); padding: 24px 32px; }
+  /* Drifting gradient: an oversized layer behind the content moves on the compositor (transform only).
+     Brightest colours are Avaloq's #0067af and teal #0f6f87, so white text stays at 5.8:1 or more. */
+  .hero.moving { background: #000; }
+  .hero.moving::before {
+    /* A square layer 2.6x the card's width, centred with `translate`, so no rotation or drift exposes its edge. */
+    content: ''; position: absolute; z-index: -1; left: 50%; top: 50%; width: 260%; aspect-ratio: 1; translate: -50% -50%;
+    background:
+      radial-gradient(26% 26% at 40% 42%, #0067af 0%, transparent 70%),
+      radial-gradient(28% 28% at 60% 60%, #0f6f87 0%, transparent 70%),
+      radial-gradient(42% 42% at 50% 50%, var(--md-custom-color-brand) 0%, transparent 75%),
+      linear-gradient(160deg, #000 0%, var(--md-custom-color-brand-deep) 50%, #000 100%);
+    animation: hero-drift 12s ease-in-out infinite alternate;
+  }
+  .hero.paused::before { animation-play-state: paused; }
+  /* Highlights are #0067af (5.9:1 with white) and #0f6f87 (5.8:1); layers blend toward black, never lighter. */
+  @keyframes hero-drift {
+    0%   { transform: translate3d(-14%, -10%, 0) rotate(0deg) scale(1); }
+    33%  { transform: translate3d(10%, -4%, 0) rotate(25deg) scale(1.1); }
+    66%  { transform: translate3d(-4%, 12%, 0) rotate(50deg) scale(0.95); }
+    100% { transform: translate3d(12%, 8%, 0) rotate(80deg) scale(1.08); }
+  }
+  .hero-motion { color: var(--md-custom-color-on-brand); }
+  @media (prefers-reduced-motion: reduce) { .hero-motion { display: none; } }
+  .hero-figure { font-size: 57px; line-height: 64px; font-weight: 500; letter-spacing: -1.5px; }
+  .account { border-radius: var(--card-shape); padding: 20px 24px; }
+  .ql-split { grid-template-columns: 1fr; }
+  .recent-card ul { display: grid; grid-template-columns: 1fr 1fr; }
+  /* All pinned tiles share one Avaloq-blue tint: order is the user's, so colour should not rank them. */
+  .ql-tiles .tile:not(.empty) { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+  .tile.slot { min-height: 104px; padding: 14px 18px 16px; border-radius: var(--md-sys-shape-corner-extra-large);
+    transition: border-radius 450ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .tile.slot:hover, .tile.slot:focus-visible { border-top-right-radius: var(--md-sys-shape-corner-extra-small); }
+  .tile.slot:active { border-radius: var(--md-sys-shape-corner-large-increased); }
+  .tile-top { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; margin-bottom: auto; padding-bottom: 12px; }
+  .tile-icon .icon { font-size: 32px; font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 40; }
+  .slot { min-width: 28px; text-align: right; }
+  .txs { background: transparent; padding: 0; }
+  .txs > .section-head, .txs > .btn-group { padding: 0 4px; }
+  .txs .list-subheader { padding: 20px 8px 8px; }
+  .tx-list { display: flex; flex-direction: column; gap: 2px; }
+  .tx-list .list-item { background: var(--md-sys-color-surface-container-low); border-radius: var(--md-sys-shape-corner-extra-small);
+    transition: border-radius 350ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .tx-list li:first-child .list-item { border-top-left-radius: 20px; border-top-right-radius: 20px; }
+  .tx-list li:last-child .list-item { border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
+  .tx-list .list-item[aria-current="true"] { border-radius: 20px; }
+  .detail { border-radius: var(--card-shape); }
+  .explain { border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+  /* M3's tracking values are tuned for Roboto; Inter needs tighter tracking, as M3 advises when swapping typefaces. */
+  .body-large, .body-medium, .label-large, .title-medium, .title-small { letter-spacing: 0; }
+  .body-small, .label-medium, .label-small { letter-spacing: 0.1px; }
+  /* Turquoise appears only as the credit-amount colour; booked status stays neutral, as Avaloq keeps accents rare. */
+  .status.booked { background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface-variant); }
+</style>
+</head>
+<body>
+<div id="app" class="app"></div>
+<div id="live" class="vh" role="status" aria-live="polite"></div>
+<div id="snackbar" class="snackbar" role="region" aria-label="Messages" hidden></div>
+<script src="assets/data.js"></script>
+<script>window.DIRECTION = { railMode: 'expanded', fab: 'extended', quickLinks: 'tiles', tileStyle: 'slot', filters: 'group', txLayout: 'list', layout: 'detail', brandName: '', heroMotion: true };</script>
+<script src="assets/app.js"></script>
+<script src="assets/devmenu.js"></script>
+</body>
+</html>

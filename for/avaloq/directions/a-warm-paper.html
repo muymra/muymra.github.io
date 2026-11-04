@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Direction A · Warm paper</title>
+<link rel="stylesheet" href="assets/shared.css">
+<link rel="stylesheet" href="assets/layout.css">
+<link rel="stylesheet" href="assets/tokens-a.css">
+<style>
+  /* Direction A: brass seed, Fidelity scheme. Source Serif 4 replaces Roboto on the
+     brand roles (Display, Headline, Title L), which M3 allows via md.ref.typeface.brand. */
+  :root {
+    --md-ref-typeface-brand: 'Source Serif 4', Georgia, serif;
+    --md-ref-typeface-figure: 'Source Serif 4', Georgia, serif;
+  }
+  .hero-figure { font-weight: 400; letter-spacing: -0.5px; }
+  .title-large, .headline-small { font-weight: 500; }
+  .account .figure { font-family: var(--md-ref-typeface-figure); }
+  .txs { border-radius: var(--card-shape); }
+  .detail { border-radius: var(--card-shape); }
+  .account { border-radius: var(--card-shape); }
+</style>
+</head>
+<body>
+<div id="app" class="app"></div>
+<div id="live" class="vh" role="status" aria-live="polite"></div>
+<div id="snackbar" class="snackbar" hidden></div>
+<nav class="direction-switch" aria-label="Mockup directions"><span>Direction</span>
+  <a href="a-warm-paper.html" aria-current="page">A · Warm paper</a><a href="b-expressive.html">B · Expressive</a><a href="c-high-clarity.html">C · High clarity</a><a href="index.html">Overview</a></nav>
+<script src="assets/data.js"></script>
+<script>window.DIRECTION = { railMode: 'collapsed', fab: 'fab', quickLinks: 'cards', filters: 'chips', txLayout: 'list', layout: 'detail' };</script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+/* =========================================================================
+   Trunkrs Design System — colors & type tokens
+   ========================================================================= */
+
+@font-face {
+  font-family: 'Red Hat Text';
+  src: url('../fonts/RedHatText_wght_.ttf') format('truetype-variations'),
+       url('../fonts/RedHatText_wght_.ttf') format('truetype');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Red Hat Text';
+  src: url('../fonts/RedHatText-Italic_wght_.ttf') format('truetype-variations'),
+       url('../fonts/RedHatText-Italic_wght_.ttf') format('truetype');
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* ---------- Primary brand colors ---------- */
+  --trk-indigo-40: #361376;
+  --trk-indigo-45: #2C1060;
+  --trk-indigo-50: #220C4A;
+  --trk-indigo-55: #180834;
+  --trk-indigo-60: #0E051E;
+  --trk-indigo-fade-light: #C8C2D2;
+  --trk-indigo-fade-dark:  #090312;
+
+  --trk-green-40: #59E899;
+  --trk-green-45: #42E58C;
+  --trk-green-50: #2CE27E;
+  --trk-green-55: #1ED771;
+  --trk-green-60: #1AC165;
+  --trk-green-fade-light: #CAF8DF;
+  --trk-green-fade-dark:  #0B3820;
+
+  --trk-violet-40: #9933FF;
+  --trk-violet-45: #8D1AFF;
+  --trk-violet-50: #8000FF;
+  --trk-violet-55: #7300E6;
+  --trk-violet-60: #6600CC;
+  --trk-violet-fade-light: #DFBFFF;
+  --trk-violet-fade-dark:  #200040;
+
+  --trk-light-violet-40: #AE97FF;
+  --trk-light-violet-45: #9A7DFF;
+  --trk-light-violet-50: #8664FF;
+  --trk-light-violet-55: #724AFF;
+  --trk-light-violet-60: #5E31FF;
+  --trk-light-violet-fade-light: #E1D8FF;
+  --trk-light-violet-fade-dark:  #211940;
+
+  --trk-blue-40: #45DCFD;
+  --trk-blue-45: #2CD7FC;
+  --trk-blue-50: #13D2FC;
+  --trk-blue-55: #03C7F2;
+  --trk-blue-60: #03B3D9;
+  --trk-blue-fade-light: #C4F4FE;
+  --trk-blue-fade-dark:  #05343F;
+
+  --trk-yellow-30: #FFEFC0;
+  --trk-yellow-40: #FFE38D;
+  --trk-yellow-50: #FFD65A;
+  --trk-yellow-55: #FFD040;
+  --trk-yellow-60: #FFC927;
+  --trk-yellow-fade-light: #FFF5D6;
+  --trk-yellow-fade-dark:  #403516;
+
+  --trk-orange-40: #FFB291;
+  --trk-orange-45: #FFA177;
+  --trk-orange-50: #FF8F5E;
+  --trk-orange-55: #FF7D44;
+  --trk-orange-60: #FF6C2B;
+  --trk-orange-fade-light: #FFE3D7;
+  --trk-orange-fade-dark:  #402418;
+
+  --trk-red-40: #FF8584;
+  --trk-red-45: #FF6C6A;
+  --trk-red-50: #FF5351;
+  --trk-red-55: #FF3A37;
+  --trk-red-60: #FF211E;
+  --trk-red-fade-light: #FFD4D3;
+  --trk-red-fade-dark:  #401514;
+
+  --trk-bg:          #F4F7FC;
+  --trk-gray-34:     #F5F5F5;
+  --trk-gray-42:     #E0E0E0;
+  --trk-gray-50:     #CCCCCC;
+  --trk-gray-58:     #B8B8B8;
+  --trk-gray-90:     #666666;
+  --trk-white:       #FFFFFF;
+
+  --trk-fg-1: var(--trk-indigo-50);
+  --trk-fg-2: var(--trk-gray-90);
+  --trk-fg-3: var(--trk-gray-58);
+  --trk-fg-placeholder: var(--trk-gray-50);
+  --trk-fg-on-dark: var(--trk-white);
+
+  --trk-bg-surface: var(--trk-white);
+  --trk-bg-canvas:  var(--trk-bg);
+  --trk-bg-muted:   var(--trk-gray-34);
+
+  --trk-border:   var(--trk-gray-42);
+  --trk-divider:  var(--trk-gray-42);
+  --trk-focus:    var(--trk-violet-50);
+
+  --trk-action:       var(--trk-blue-55);
+  --trk-action-hover: var(--trk-blue-60);
+  --trk-success:      var(--trk-green-55);
+  --trk-caution:      var(--trk-yellow-60);
+  --trk-warning:      var(--trk-orange-55);
+  --trk-danger:       var(--trk-red-55);
+
+  --trk-link-light-green: var(--trk-green-55);
+  --trk-link-dark-green:  var(--trk-green-45);
+  --trk-link-light-blue:  var(--trk-blue-55);
+  --trk-link-dark-blue:   var(--trk-blue-45);
+
+  --trk-gradient-green-h:  linear-gradient(90deg,  #220C4A 0%, #2CE27E 66%, #CAF8DF 100%);
+  --trk-gradient-green-d:  linear-gradient(135deg, #220C4A 0%, #2CE27E 66%, #CAF8DF 100%);
+  --trk-gradient-violet-h: linear-gradient(90deg,  #220C4A 0%, #8000FF 66%, #8664FF 100%);
+  --trk-gradient-violet-d: linear-gradient(135deg, #220C4A 0%, #8000FF 66%, #8664FF 100%);
+
+  --trk-font-text:    'Red Hat Text', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --trk-font-display: 'Red Hat Display', 'Red Hat Text', system-ui, sans-serif;
+
+  --trk-weight-regular: 400;
+  --trk-weight-bold:    700;
+
+  --trk-h1-size: 32px; --trk-h1-lh: 48px; --trk-h1-tracking: -0.03em;
+  --trk-h2-size: 26px; --trk-h2-lh: 36px; --trk-h2-tracking: -0.03em;
+  --trk-h3-size: 22px; --trk-h3-lh: 32px; --trk-h3-tracking: -0.02em;
+  --trk-h4-size: 18px; --trk-h4-lh: 24px; --trk-h4-tracking: -0.01em;
+
+  --trk-body-l:  18px; --trk-body-l-lh:  28px;
+  --trk-body-m:  16px; --trk-body-m-lh:  24px;
+  --trk-body-s:  14px; --trk-body-s-lh:  20px;
+  --trk-body-xs: 12px; --trk-body-xs-lh: 16px;
+
+  --trk-radius-0:  0px;
+  --trk-radius-4:  4px;
+  --trk-radius-8:  8px;
+  --trk-radius-16: 16px;
+
+  --trk-elevation-1:
+    0 0 1px rgba(34, 12, 74, 0.12),
+    0 1px 1px rgba(34, 12, 74, 0.12),
+    0 2px 4px rgba(34, 12, 74, 0.08);
+  --trk-elevation-2:
+    0 0 1px rgba(34, 12, 74, 0.12),
+    0 1px 1px rgba(34, 12, 74, 0.12),
+    0 4px 6px rgba(34, 12, 74, 0.08),
+    0 8px 12px rgba(34, 12, 74, 0.06),
+    0 16px 24px rgba(34, 12, 74, 0.04);
+  --trk-scrim-bg:   rgba(14, 5, 30, 0.6);
+  --trk-scrim-blur: blur(4px);
+
+  --trk-space-xs:  4px;
+  --trk-space-s:   8px;
+  --trk-space-m:   16px;
+  --trk-space-l:   32px;
+  --trk-space-xl:  64px;
+  --trk-space-xxl: 128px;
+
+  --trk-size-4:  4px;  --trk-size-8:  8px;  --trk-size-12: 12px;
+  --trk-size-16: 16px; --trk-size-24: 24px; --trk-size-32: 32px;
+  --trk-size-40: 40px; --trk-size-48: 48px; --trk-size-56: 56px;
+  --trk-size-64: 64px;
+
+  --trk-ease-standard: cubic-bezier(0.3, 0, 0.24, 1);
+  --trk-ease-exit:     cubic-bezier(0.84, 0, 0.55, 0);
+  --trk-ease-entrance: cubic-bezier(0.16, 1, 0.45, 1);
+  --trk-dur-160: 160ms;
+  --trk-dur-320: 320ms;
+  --trk-motion-standard: var(--trk-dur-160) var(--trk-ease-standard);
+  --trk-motion-entrance: var(--trk-dur-320) var(--trk-ease-entrance);
+  --trk-motion-exit:     var(--trk-dur-160) var(--trk-ease-exit);
+}
+
+html, body {
+  font-family: var(--trk-font-text);
+  font-size: 16px;
+  color: var(--trk-fg-1);
+  background: var(--trk-bg-canvas);
+}

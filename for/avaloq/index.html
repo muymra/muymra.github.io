@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Retail banking dashboard · Carlo Roderos</title>
+<meta name="description" content="Design assignment: a Material Design 3 retail banking dashboard for reviewing transactions and reaching three pinned features.">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* ---------- Hero (landing only) ---------- */
+  .hero { padding-bottom: 0; background: #000; }
+  /* The drifting light is an oversized square layer, moved on the compositor. Its brightest colours are
+     #0067af (5.9:1 with white) and #0f6f87 (5.8:1); layers blend toward black, so text contrast holds. */
+  .hero::before { content: ''; position: absolute; z-index: 0; left: 50%; top: 50%; width: max(200%, 220vh); aspect-ratio: 1; translate: -50% -50%;
+    background: radial-gradient(18% 18% at 58% 44%, #0067af 0%, transparent 70%),
+                radial-gradient(20% 20% at 40% 58%, #0f6f87 0%, transparent 70%),
+                radial-gradient(34% 34% at 50% 50%, var(--brand) 0%, transparent 75%),
+                linear-gradient(160deg, #000 0%, var(--brand-deep) 50%, #000 100%);
+    animation: hero-drift 14s ease-in-out infinite alternate; }
+  .hero.paused::before { animation-play-state: paused; }
+  .hero > * { position: relative; z-index: 1; }
+  @keyframes hero-drift {
+    0%   { transform: translate3d(-10%, -8%, 0) rotate(0deg) scale(1); }
+    33%  { transform: translate3d(8%, -3%, 0) rotate(25deg) scale(1.08); }
+    66%  { transform: translate3d(-3%, 9%, 0) rotate(50deg) scale(.96); }
+    100% { transform: translate3d(9%, 6%, 0) rotate(80deg) scale(1.06); }
+  }
+  .motion-toggle { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgb(255 255 255 / .12); color: #fff; cursor: pointer; display: grid; place-items: center; }
+  .motion-toggle:hover { background: rgb(255 255 255 / .2); }
+  .topline .right { display: flex; align-items: center; gap: 8px; }
+  @media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } .motion-toggle { display: none; } }
+
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: end; padding-top: 56px; }
+  .hero .eyebrow { font: 500 14px/20px var(--text); margin: 0 0 16px; opacity: .92; }
+  .hero h1 { font: 600 clamp(40px, 5.6vw, 64px)/1.04 var(--display); letter-spacing: -1.5px; margin: 0 0 20px; }
+  .hero .lede { font-size: 18px; line-height: 1.55; margin: 0 0 24px; max-width: 34ch; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; padding: 0; list-style: none; }
+  .tags li { font: 500 13px/1 var(--text); padding: 9px 12px; border-radius: 999px; background: rgb(255 255 255 / .14); }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+  .live-pill { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 64px; padding: 6px 14px 6px 6px; border-radius: 999px;
+    color: #fff; text-decoration: none; font: 500 14px/1.3 var(--text); background: rgb(255 255 255 / .10); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .28); }
+  .live-pill:hover { background: rgb(255 255 255 / .18); }
+  .live-pill .badge { font: 600 12px/1 var(--text); padding: 7px 10px; border-radius: 999px; background: #fff; color: var(--brand); }
+  .live-pill .icon { font-size: 18px; }
+  .devices { position: relative; align-self: end; margin-bottom: -1px; }
+  .devices .desk { display: block; width: 100%; border-radius: 14px 14px 0 0; box-shadow: 0 -10px 40px rgb(0 0 0 / .35); background: #fff; border: 6px solid #0b0f14; border-bottom: 0; }
+  .devices .phone { position: absolute; right: -8px; bottom: 28px; width: 27%; border-radius: 26px; border: 6px solid #0b0f14; background: #0b0f14; box-shadow: 0 18px 40px rgb(0 0 0 / .45); }
+
+  /* ---------- Deliverables ---------- */
+  .deliverables { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .card { background: var(--md-sys-color-surface-container-low); border-radius: var(--r-xl); overflow: hidden; display: flex; flex-direction: column; }
+  .card .media { height: 280px; padding-top: 28px; background: var(--md-sys-color-surface-container); display: grid; place-items: end center; overflow: hidden; }
+  .card .media img.phone { width: 50%; border-radius: 22px 22px 0 0; border: 5px solid #0b0f14; border-bottom: 0; display: block; }
+  .card .body { padding: 24px 24px 28px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .card h3 { font: 600 22px/1.2 var(--display); letter-spacing: -.3px; margin: 0; }
+  .card p { margin: 0; color: var(--md-sys-color-on-surface-variant); }
+  .card .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 10px; }
+  ul.flows { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; color: var(--md-sys-color-on-surface-variant); font-size: 15px; }
+  ul.flows li { display: flex; gap: 8px; align-items: flex-start; }
+  ul.flows .icon { font-size: 18px; color: var(--md-sys-color-primary); margin-top: 2px; }
+  /* Document preview: a sheet drawn in CSS until the PDF exists */
+  .paper { width: 62%; height: 100%; background: #fff; border-radius: 10px 10px 0 0; box-shadow: 0 8px 24px rgb(0 0 0 / .12); padding: 22px 22px 0; display: flex; flex-direction: column; gap: 9px; }
+  .paper .t { font: 600 15px/1.2 var(--display); color: var(--md-sys-color-on-surface); margin-bottom: 2px; }
+  .paper .s { font: 500 10px/1.2 var(--text); color: var(--md-sys-color-primary); text-transform: uppercase; letter-spacing: .6px; margin-top: 6px; }
+  .paper i { display: block; height: 6px; border-radius: 3px; background: var(--md-sys-color-surface-container-highest); }
+
+  /* ---------- Live (beyond the brief) ---------- */
+  .live { margin-top: 20px; border-radius: var(--r-xl); overflow: hidden; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); color: #fff; background: var(--brand-gradient); }
+  .live .media { padding: 32px 32px 0; display: grid; place-items: end center; }
+  .live .media img { width: 100%; border-radius: 12px 12px 0 0; box-shadow: 0 8px 30px rgb(0 0 0 / .3); display: block; }
+  .live .body { padding: 40px 40px 40px 36px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+  .live .kicker { color: #fff; opacity: .9; }
+  .live h3 { font: 600 26px/1.2 var(--display); letter-spacing: -.3px; margin: 0; }
+  .live p { margin: 0; opacity: .92; }
+  .live .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .live :focus-visible { outline-color: #fff; }
+
+  /* ---------- Background rows ---------- */
+  .more { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+  .more a { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 18px 20px; background: var(--md-sys-color-surface-container-low); text-decoration: none; color: inherit; }
+  .more li:first-child a { border-radius: 20px 20px 4px 4px; }
+  .more li:last-child a { border-radius: 4px 4px 20px 20px; }
+  .more a:hover { background: var(--md-sys-color-surface-container); }
+  .more .lead { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+  .more b { display: block; font: 600 17px/1.3 var(--display); }
+  .more span.d { color: var(--md-sys-color-on-surface-variant); font-size: 15px; }
+  .more .go { color: var(--md-sys-color-on-surface-variant); display: inline-flex; align-items: center; gap: 4px; font-size: 14px; white-space: nowrap; }
+
+  /* ---------- Hire me ---------- */
+  .hire { margin-top: 56px; border-radius: var(--r-xl); overflow: hidden; color: #fff; background: var(--brand-gradient);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; padding: 44px 48px; }
+  .hire .kicker { color: #fff; opacity: .85; }
+  .hire h2 { font: 600 clamp(26px, 3.2vw, 36px)/1.15 var(--display); letter-spacing: -.6px; margin: 8px 0 12px; max-width: 22ch; }
+  .hire p { margin: 0; max-width: 58ch; opacity: .95; }
+  .hire .actions { display: flex; flex-direction: column; gap: 10px; }
+  .hire .btn { justify-content: flex-start; }
+  .hire :focus-visible { outline-color: #fff; }
+  .hire-mark { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; background: rgb(255 255 255 / .14); margin-bottom: 12px; }
+  .hire-mark .icon { font-size: 32px; font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 40; }
+
+  @media (max-width: 1023px) {
+    .hire { grid-template-columns: 1fr; padding: 32px 28px; }
+    .hire .actions { flex-direction: row; flex-wrap: wrap; }
+    .hero-grid { grid-template-columns: 1fr; gap: 8px; padding-top: 40px; }
+    .live-pill { margin-bottom: 32px; }
+    .deliverables { grid-template-columns: 1fr; }
+    .live { grid-template-columns: 1fr; }
+    .live .media { padding: 24px 24px 0; }
+  }
+  @media (max-width: 599px) {
+    .devices .phone { width: 34%; right: 4px; bottom: 12px; }
+    .live .body { padding: 24px 20px 28px; }
+    .more a { grid-template-columns: 40px minmax(0, 1fr); padding: 16px; }
+    .more .lead { width: 40px; height: 40px; }
+    .more .go { grid-column: 2; }
+  }
+</style>
+</head>
+<body>
+<header class="band hero" id="hero">
+  <div class="wrap">
+    <div class="topline">
+      <span>Carlo Roderos</span>
+      <span class="right">
+        <button class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause background animation"><span class="icon" aria-hidden="true">pause</span></button>
+        <a class="out" href="https://carloroderos.pages.dev">Portfolio <span class="icon" aria-hidden="true">arrow_outward</span></a>
+      </span>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Design assignment for Avaloq, Senior Product/UX Designer, October 2026</p>
+        <h1>Retail banking dashboard</h1>
+        <p class="lede">A web dashboard where retail customers review their recent transactions and reach their three most used features.</p>
+        <ul class="tags" aria-label="Built with">
+          <li>Material Design 3 Expressive</li><li>WCAG 2.2 AA</li><li>Desktop to 320px phones</li>
+        </ul>
+        <div class="hero-cta">
+          <a class="btn btn-white" href="https://www.figma.com/proto/KvKTDdFoRi2fzb9CwdjAWK/Avaloq---Roderos--Carlo?node-id=2018-15&amp;p=f&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=2018%3A15&amp;show-proto-sidebar=1&amp;page-id=0%3A1"><span class="icon" aria-hidden="true">play_arrow</span>Figma prototype</a>
+          <a class="btn btn-ghost" href="https://www.figma.com/design/KvKTDdFoRi2fzb9CwdjAWK/Avaloq---Roderos--Carlo?node-id=0-1"><span class="icon" aria-hidden="true">grid_view</span>Figma file</a>
+          <a class="btn btn-ghost" href="process/index.html"><span class="icon" aria-hidden="true">description</span>Thought process</a>
+        </div>
+        <a class="live-pill" href="app/index.html"><span class="badge">Also live</span>Try the coded dashboard in your browser <span class="icon" aria-hidden="true">arrow_forward</span></a>
+      </div>
+      <div class="devices" aria-hidden="true">
+        <img class="desk" src="assets/img/desktop.jpg" alt="" width="1440" height="960">
+        <img class="phone" src="assets/img/phone.png" alt="" width="412" height="892">
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="deliver-h">
+    <h2 class="section-title" id="deliver-h">What the brief asked for</h2>
+    <p class="section-lede">A Figma prototype and a document on how I got to the solution. The Figma file holds the design system and screens behind the prototype.</p>
+    <div class="deliverables">
+      <article class="card" id="prototype" aria-labelledby="proto-h">
+        <div class="media"><img class="phone" src="assets/img/phone-edit.png" alt="Editing quick links on a phone: a bottom sheet with three pinned features and move up, move down and unpin buttons." width="412" height="892" loading="lazy"></div>
+        <div class="body">
+          <p class="kicker">Figma prototype</p>
+          <h3 id="proto-h">Click through the flows</h3>
+          <ul class="flows">
+            <li><span class="icon" aria-hidden="true">check</span>Open any transaction, under All, Money out and Money in</li>
+            <li><span class="icon" aria-hidden="true">check</span>Switch accounts from the hero</li>
+            <li><span class="icon" aria-hidden="true">check</span>Edit quick links: reorder, replace or unpin</li>
+            <li><span class="icon" aria-hidden="true">check</span>Change a category, add a receipt, split or report a payment</li>
+            <li><span class="icon" aria-hidden="true">check</span>Desktop and phone versions</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://www.figma.com/proto/KvKTDdFoRi2fzb9CwdjAWK/Avaloq---Roderos--Carlo?node-id=2018-15&amp;p=f&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=2018%3A15&amp;show-proto-sidebar=1&amp;page-id=0%3A1"><span class="icon" aria-hidden="true">play_arrow</span>Open the prototype</a>
+            <a class="btn btn-outline" href="https://www.figma.com/proto/KvKTDdFoRi2fzb9CwdjAWK/Avaloq---Roderos--Carlo?node-id=2028-1137&amp;p=f&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=2028%3A1137&amp;show-proto-sidebar=1&amp;page-id=0%3A1"><span class="icon" aria-hidden="true">smartphone</span>Phone flow</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="figma-file" aria-labelledby="file-h">
+        <div class="media"><img class="phone" src="assets/img/phone.png" alt="The dashboard on a phone: account hero, three pinned quick links and recently used features." width="412" height="892" loading="lazy"></div>
+        <div class="body">
+          <p class="kicker">Figma file</p>
+          <h3 id="file-h">Design system, screens and flows</h3>
+          <p>One page holds everything: M3 colour roles generated from Avaloq's palette, type and shape tokens, the components with their variants, the desktop and phone screens, and accessibility annotations.</p>
+          <div class="actions"><a class="btn btn-primary" href="https://www.figma.com/design/KvKTDdFoRi2fzb9CwdjAWK/Avaloq---Roderos--Carlo?node-id=0-1"><span class="icon" aria-hidden="true">grid_view</span>Open the Figma file</a></div>
+        </div>
+      </article>
+
+      <article class="card" id="process" aria-labelledby="doc-h">
+        <div class="media" aria-hidden="true">
+          <div class="paper"><span class="t">Retail banking dashboard: thought process</span><i style="width:52%"></i>
+            <span class="s">The brief</span><i></i><i style="width:88%"></i><i style="width:70%"></i>
+            <span class="s">How I read it</span><i></i><i style="width:92%"></i><i style="width:60%"></i></div>
+        </div>
+        <div class="body">
+          <p class="kicker">Document</p>
+          <h3 id="doc-h">Thought process</h3>
+          <p>How I read the brief, what I researched, the decisions and trade-offs, the iterations, and how the design meets WCAG 2.2 AA.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="process/index.html"><span class="icon" aria-hidden="true">article</span>Read it online</a>
+            <a class="btn btn-outline" href="process/carlo-roderos-avaloq-thought-process.pdf" download><span class="icon" aria-hidden="true">download</span>PDF</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <article class="live" aria-labelledby="live-h">
+      <div class="media"><img src="assets/img/desktop-edit.jpg" alt="The dashboard at desktop width with the Edit quick links sheet open: three pinned features with move and unpin buttons, and a list of features to pin." width="1440" height="960" loading="lazy"></div>
+      <div class="body">
+        <p class="kicker">Beyond the brief: live and coded</p>
+        <h3 id="live-h">The dashboard, running in the browser</h3>
+        <p>Everything the prototype scripts works for real: pin, reorder and replace quick links, switch accounts, filter and open transactions. It adapts from wide desktop down to 320px phones.</p>
+        <p>A small demo menu in the bottom-right corner changes the pins, the number of accounts, M3's contrast level and the hero motion.</p>
+        <div class="actions">
+          <a class="btn btn-white" href="app/index.html"><span class="icon" aria-hidden="true">desktop_windows</span>Open the live dashboard</a>
+          <a class="btn btn-ghost" href="app/phones.html"><span class="icon" aria-hidden="true">smartphone</span>Phone frames</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section aria-labelledby="more-h">
+    <h2 class="section-title" id="more-h">Background</h2>
+    <p class="section-lede">What I explored and looked at along the way.</p>
+    <ul class="more">
+      <li><a href="directions/index.html">
+        <span class="lead"><span class="icon" aria-hidden="true">palette</span></span>
+        <span><b>Design directions</b><span class="d">The first three directions, the Avaloq-branded second round, and the one I chose.</span></span>
+        <span class="go">Open <span class="icon" aria-hidden="true">arrow_forward</span></span>
+      </a></li>
+      <li><a href="research/index.html">
+        <span class="lead"><span class="icon" aria-hidden="true">collections_bookmark</span></span>
+        <span><b>References</b><span class="d">Dashboard patterns from banks' own pages, and the Philippine apps I use.</span></span>
+        <span class="go">Open <span class="icon" aria-hidden="true">arrow_forward</span></span>
+      </a></li>
+    </ul>
+  </section>
+
+  <section class="hire" aria-labelledby="hire-h">
+    <div>
+      <span class="hire-mark" aria-hidden="true"><span class="icon">handshake</span></span>
+      <p class="kicker">One more thing</p>
+      <h2 id="hire-h">Accounts, Payments and Cards all lead to me. Subtle, I know.</h2>
+      <p>I'm Carlo Roderos, a product designer in Manila with twenty years across UI/UX, design systems and accessibility. I design by building, and Lena's bank still has a few empty rooms. I'd like to design them with you.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-white" href="mailto:croderos@gmail.com"><span class="icon" aria-hidden="true">mail</span>croderos@gmail.com</a>
+      <a class="btn btn-ghost" href="https://carloroderos.pages.dev"><span class="icon" aria-hidden="true">work</span>Portfolio</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/rcroderos"><span class="icon" aria-hidden="true">badge</span>LinkedIn</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site wrap">
+  <div class="row">
+    <p>Concept work for a design assignment. Not affiliated with Avaloq: basing the design on Avaloq's brand was my own assumption. Designed by Carlo Roderos, built by directing Claude Code.</p>
+    <nav aria-label="Contact"><a href="https://carloroderos.pages.dev">Portfolio</a><a href="https://www.linkedin.com/in/rcroderos">LinkedIn</a></nav>
+  </div>
+</footer>
+
+<script>
+  // Pause control for the drifting hero (WCAG 2.2.2). The choice is remembered per visitor.
+  (function () {
+    const hero = document.getElementById('hero'), btn = hero.querySelector('.motion-toggle');
+    const get = () => { try { return localStorage.getItem('site.motion'); } catch { return null; } };
+    const set = v => { try { localStorage.setItem('site.motion', v); } catch { /* private mode */ } };
+    const apply = paused => { hero.classList.toggle('paused', paused); btn.setAttribute('aria-pressed', String(paused));
+      btn.querySelector('.icon').textContent = paused ? 'play_arrow' : 'pause'; };
+    apply(get() === 'paused');
+    btn.addEventListener('click', () => { const p = !hero.classList.contains('paused'); apply(p); set(p ? 'paused' : 'playing'); });
+  })();
+</script>
+</body>
+</html>

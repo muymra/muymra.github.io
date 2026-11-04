@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Direction B · Expressive</title>
+<link rel="stylesheet" href="assets/shared.css">
+<link rel="stylesheet" href="assets/layout.css">
+<link rel="stylesheet" href="assets/tokens-b.css">
+<style>
+  /* Direction B: M3 Expressive. Indigo seed, Vibrant scheme, rounded symbols, the larger
+     corner tokens added in 2025, emphasized type, an expanded rail and a connected button group. */
+  :root {
+    --icon-family: 'Material Symbols Rounded';
+    --card-shape: var(--md-sys-shape-corner-extra-large);
+    --hero-shape: var(--md-sys-shape-corner-extra-extra-large);
+    --fab-shape: var(--md-sys-shape-corner-large-increased);
+  }
+  .display-medium, .display-small, .headline-small, .title-large { font-weight: 500; font-stretch: 112%; }
+  .title-medium { font-weight: 700; }
+  .hero { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); padding: 24px 32px; }
+  .hero-figure { font-size: 57px; line-height: 64px; letter-spacing: -0.5px; }
+  .account { border-radius: var(--card-shape); padding: 20px 24px; }
+  .side-accounts .account:first-child { background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); }
+  .side-accounts .account:first-child .muted { color: inherit; }
+  .txs { background: transparent; padding: 0; }
+  .txs > .section-head, .txs > .btn-group { padding: 0 4px; }
+  .txs .list-subheader { padding: 20px 8px 8px; }
+  .tx-list { display: flex; flex-direction: column; gap: 2px; }
+  .tx-list .list-item { background: var(--md-sys-color-surface-container-low); border-radius: var(--md-sys-shape-corner-extra-small);
+    transition: border-radius 350ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .tx-list li:first-child .list-item { border-top-left-radius: 20px; border-top-right-radius: 20px; }
+  .tx-list li:last-child .list-item { border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
+  .tx-list .list-item[aria-current="true"] { border-radius: 20px; }
+  .detail { border-radius: var(--card-shape); }
+  .explain { border-radius: var(--md-sys-shape-corner-large); }
+  .chip { border-radius: var(--md-sys-shape-corner-small); }
+  .ql-split { grid-template-columns: 1fr; }
+  .tile { min-height: 140px; padding: 16px 20px; }
+  .recent-card ul { display: grid; grid-template-columns: 1fr 1fr; }
+</style>
+</head>
+<body>
+<div id="app" class="app"></div>
+<div id="live" class="vh" role="status" aria-live="polite"></div>
+<div id="snackbar" class="snackbar" hidden></div>
+<nav class="direction-switch" aria-label="Mockup directions"><span>Direction</span>
+  <a href="a-warm-paper.html">A · Warm paper</a><a href="b-expressive.html" aria-current="page">B · Expressive</a><a href="c-high-clarity.html">C · High clarity</a><a href="index.html">Overview</a></nav>
+<script src="assets/data.js"></script>
+<script>
+  // Pinned icons sit in a 9-sided "cookie" from the M3 Expressive shape library and
+  // morph to a circle on hover or focus. Both paths share a point count so CSS can interpolate.
+  function polarShape(size, lobes, depth, rotation) {
+    const c = size / 2, pts = 144;
+    let d = '';
+    for (let i = 0; i < pts; i++) {
+      const t = (i / pts) * 2 * Math.PI;
+      const r = (c * (1 + depth * Math.cos(lobes * (t + rotation)))) / (1 + depth);
+      d += `${i ? 'L' : 'M'}${(c + r * Math.cos(t)).toFixed(2)} ${(c + r * Math.sin(t)).toFixed(2)} `;
+    }
+    return d + 'Z';
+  }
+  window.DIRECTION = {
+    railMode: 'expanded', fab: 'extended', quickLinks: 'tiles', filters: 'group', txLayout: 'list', layout: 'detail',
+    pinShape: size => ({ rest: polarShape(size, 9, 0.09, 0), hover: polarShape(size, 9, 0, 0.35) }),
+  };
+</script>
+<script src="assets/app.js"></script>
+</body>
+</html>

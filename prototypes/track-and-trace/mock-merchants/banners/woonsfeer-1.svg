@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E3A8A"/>
+      <stop offset="1" stop-color="#60A5FA"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="400" fill="url(#g)"/>
+  <circle cx="1050" cy="80" r="240" fill="#ffffff" opacity="0.06"/>
+  <circle cx="980" cy="360" r="160" fill="#000000" opacity="0.08"/>
+  <text x="72" y="170" font-family="system-ui, sans-serif" font-size="76" font-weight="800" fill="#ffffff">Najaarscollectie</text>
+  <text x="74" y="232" font-family="system-ui, sans-serif" font-size="34" font-weight="500" fill="#ffffff" opacity="0.82">Net binnen</text>
+  <rect x="72" y="276" width="270" height="68" rx="34" fill="#ffffff"/>
+  <text x="104" y="320" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#1E3A8A">Shop nu &#8594;</text>
+</svg>

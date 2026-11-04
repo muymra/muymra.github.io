@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Direction A2 · Avaloq precise</title>
+<link rel="stylesheet" href="assets/shared.css">
+<link rel="stylesheet" href="assets/layout.css">
+<link rel="stylesheet" href="assets/tokens-a2.css">
+<style>
+  /* A2: Avaloq core colours through M3's Fidelity scheme, which keeps the brand blue #004893 exact
+     as primary-container. Cool near-neutral greys (hue 215, chroma 3). Inter Tight stands in for Unica 77
+     on the brand roles, Inter on the plain roles. Small corners echo the site's square buttons. */
+  :root {
+    --md-ref-typeface-brand: 'Inter Tight', 'Inter', system-ui, sans-serif;
+    --md-ref-typeface-plain: 'Inter', system-ui, sans-serif;
+    --md-ref-typeface-figure: 'Inter Tight', 'Inter', system-ui, sans-serif;
+    --card-shape: var(--md-sys-shape-corner-small);
+    --hero-shape: var(--md-sys-shape-corner-small);
+    --chip-shape: var(--md-sys-shape-corner-small);
+    --button-shape: var(--md-sys-shape-corner-medium);
+    --fab-shape: var(--md-sys-shape-corner-large);
+  }
+  .display-medium, .display-small, .headline-small { letter-spacing: -0.5px; }
+  .title-large { font-weight: 500; letter-spacing: -0.2px; }
+  .hero { background: var(--md-custom-color-brand); color: var(--md-custom-color-on-brand); }
+  .hero-figure { font-weight: 300; letter-spacing: -1px; }
+  .account, .txs, .detail { border-radius: var(--card-shape); }
+  .pin-icon, .lead { border-radius: var(--md-sys-shape-corner-small); }
+  .explain { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+  /* M3's tracking values are tuned for Roboto; Inter needs tighter tracking, as M3 advises when swapping typefaces. */
+  .body-large, .body-medium, .label-large, .title-medium, .title-small { letter-spacing: 0; }
+  .body-small, .label-medium, .label-small { letter-spacing: 0.1px; }
+  /* Turquoise appears only as the credit-amount colour; booked status stays neutral, as Avaloq keeps accents rare. */
+  .status.booked { background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface-variant); }
+</style>
+</head>
+<body>
+<div id="app" class="app"></div>
+<div id="live" class="vh" role="status" aria-live="polite"></div>
+<div id="snackbar" class="snackbar" hidden></div>
+<nav class="direction-switch" aria-label="Mockup directions"><span>Round 2</span>
+  <a href="a2-avaloq-precise.html" aria-current="page">A2 · Precise</a><a href="b2-avaloq-expressive.html">B2 · Expressive</a><a href="index.html">Overview</a></nav>
+<script src="assets/data.js"></script>
+<script>window.DIRECTION = { railMode: 'collapsed', fab: 'fab', quickLinks: 'cards', filters: 'chips', txLayout: 'list', layout: 'detail' };</script>
+<script src="assets/app.js"></script>
+</body>
+</html>

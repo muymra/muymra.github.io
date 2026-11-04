@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>B2 · Mobile</title>
+<style>
+  :root { --ink: #191c1e; --muted: #43474b; --bg: #e7e8ea; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+  header { max-width: 1340px; margin: 0 auto; padding: 32px 24px 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 26px; font-weight: 600; }
+  header p { margin: 4px 0 0; color: var(--muted); max-width: 70ch; }
+  header a { color: #004893; font-weight: 600; }
+  .phones { display: flex; gap: 32px; justify-content: center; flex-wrap: wrap; padding: 24px; }
+  figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .device { width: 432px; height: 935px; padding: 10px; border-radius: 44px; background: #191c1e; box-shadow: 0 12px 32px rgb(0 0 0 / .25); }
+  iframe { width: 412px; height: 915px; border: 0; border-radius: 34px; background: #fff; display: block; }
+  figcaption { color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>B2 · Avaloq expressive, compact (412 × 915)</h1>
+    <p>The same page as the desktop mockup, at M3's compact breakpoint: navigation bar instead of the rail, an extended FAB above it,
+      account and recent-feature carousels, a transaction opening full screen, and the edit sheet as a bottom sheet. Each frame is live and scrolls.</p>
+  </div>
+  <p><a href="../app/phones.html">Current version</a> · <a href="index.html">Directions</a> · <a href="../index.html">Overview</a></p>
+</header>
+<div class="phones">
+  <figure><div class="device"><iframe src="b2-avaloq-expressive.html?embed" title="Overview, compact"></iframe></div><figcaption>Overview</figcaption></figure>
+  <figure><div class="device"><iframe src="b2-avaloq-expressive.html?embed#tx=t4" title="Transaction detail, compact"></iframe></div><figcaption>Transaction detail</figcaption></figure>
+  <figure><div class="device"><iframe src="b2-avaloq-expressive.html?embed#edit" title="Edit quick links, compact"></iframe></div><figcaption>Edit quick links</figcaption></figure>
+</div>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Design directions · Retail banking dashboard</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .dirs { display: grid; gap: 20px; }
+  .dir { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0; background: var(--md-sys-color-surface-container-low); border-radius: var(--r-xl); overflow: hidden; }
+  .dir .pic { background: var(--md-sys-color-surface-container); padding: 24px 0 0 24px; display: grid; place-items: end start; overflow: hidden; }
+  .dir .pic img { display: block; width: 118%; max-width: none; border-radius: 10px 0 0 0; box-shadow: 0 6px 24px rgb(0 0 0 / .12); }
+  .dir .txt { padding: 28px 28px 32px; display: flex; flex-direction: column; gap: 10px; }
+  .dir h3 { font: 600 24px/1.2 var(--display); letter-spacing: -.3px; margin: 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .chosen { font: 600 12px/1 var(--text); padding: 6px 10px; border-radius: 999px; background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); letter-spacing: .3px; }
+  .spec { font-size: 14px; color: var(--md-sys-color-on-surface-variant); margin: 0; }
+  .dir ul { margin: 0; padding-left: 20px; color: var(--md-sys-color-on-surface-variant); display: grid; gap: 4px; }
+  .why { margin: 4px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--md-sys-color-surface-container-high); font-size: 15px; }
+  .why b { font-weight: 600; }
+  .dir .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 8px; }
+  .dir .actions .btn { height: 40px; font-size: 14px; padding: 0 16px; }
+  @media (max-width: 900px) { .dir { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="topline">
+      <a class="back" href="../index.html"><span class="icon" aria-hidden="true">arrow_back</span>Retail banking dashboard</a>
+      <a class="out" href="https://carloroderos.pages.dev">Portfolio <span class="icon" aria-hidden="true">arrow_outward</span></a>
+    </div>
+    <div class="page-head">
+      <p class="eyebrow">Background</p>
+      <h1>Design directions</h1>
+      <p class="lede">Each direction was built as a working page in real code, so I could judge it in a browser. Two rounds, five directions, one chosen. The pages run on the current code, so they include fixes made after each round.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="r2-h">
+    <h2 class="section-title" id="r2-h">Round 2: Avaloq branding</h2>
+    <p class="section-lede">Colours from avaloq.com's stylesheet run through M3's colour tools. Inter Tight and Inter stand in for Avaloq's typeface, Unica 77, which isn't available in Figma.</p>
+    <div class="dirs">
+      <article class="dir" aria-labelledby="b2-h">
+        <div class="pic"><img src="screens/b2-avaloq-expressive.png" alt="Direction B2 at desktop width" loading="lazy"></div>
+        <div class="txt">
+          <h3 id="b2-h">B2 · Avaloq expressive <span class="chosen">Chosen</span></h3>
+          <p class="spec">Tonal Spot scheme from Avaloq blue, light blue and mid blue · Inter Tight · M3 Expressive components</p>
+          <ul>
+            <li>Expanded navigation rail, connected button group, larger corners and spring motion.</li>
+            <li>Hero with Avaloq's black, navy and teal gradient, slowly drifting, with a pause control.</li>
+            <li>Blues carry the interface; turquoise only marks money coming in.</li>
+          </ul>
+          <p class="why"><b>Why:</b> it felt the most modern while staying calm, and it kept the brand recognisable.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="../app/index.html">Open the live version</a>
+            <a class="btn btn-outline" href="../app/phones.html">Phone frames</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="dir" aria-labelledby="a2-h">
+        <div class="pic"><img src="screens/a2-avaloq-precise.png" alt="Direction A2 at desktop width" loading="lazy"></div>
+        <div class="txt">
+          <h3 id="a2-h">A2 · Avaloq precise</h3>
+          <p class="spec">Fidelity scheme keeping Avaloq blue #004893 exact · cool neutral greys · small corners</p>
+          <ul>
+            <li>Flat Avaloq-blue hero, close to the brand site.</li>
+            <li>Outlined quick-link cards and square-ish icon holders.</li>
+          </ul>
+          <p class="why"><b>Why not:</b> calm and institutional, but less of the modern feel the brief asks for.</p>
+          <div class="actions"><a class="btn btn-outline" href="a2-avaloq-precise.html">Open A2</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="r1-h">
+    <h2 class="section-title" id="r1-h">Round 1: three directions</h2>
+    <p class="section-lede">The same dashboard three ways, each with colours generated from a single seed colour.</p>
+    <div class="dirs">
+      <article class="dir" aria-labelledby="b-h">
+        <div class="pic"><img src="screens/b-expressive.png" alt="Direction B at desktop width" loading="lazy"></div>
+        <div class="txt">
+          <h3 id="b-h">B · Expressive</h3>
+          <p class="spec">Indigo seed, Vibrant scheme, rounded symbols, M3 Expressive shapes</p>
+          <p class="why"><b>Kept:</b> the expressive structure, which became B2. <b>Dropped:</b> the cookie-shaped icon backgrounds, which felt too default.</p>
+          <div class="actions"><a class="btn btn-outline" href="b-expressive.html">Open B</a></div>
+        </div>
+      </article>
+      <article class="dir" aria-labelledby="a-h">
+        <div class="pic"><img src="screens/a-warm-paper.png" alt="Direction A at desktop width" loading="lazy"></div>
+        <div class="txt">
+          <h3 id="a-h">A · Warm paper</h3>
+          <p class="spec">Brass seed, Fidelity scheme, a serif for balances and headings</p>
+          <p class="why"><b>Dropped:</b> the brass and serif felt human but not trustworthy enough for a bank. Its calm layout carried over into A2.</p>
+          <div class="actions"><a class="btn btn-outline" href="a-warm-paper.html">Open A</a></div>
+        </div>
+      </article>
+      <article class="dir" aria-labelledby="c-h">
+        <div class="pic"><img src="screens/c-high-clarity.png" alt="Direction C at desktop width" loading="lazy"></div>
+        <div class="txt">
+          <h3 id="c-h">C · High clarity</h3>
+          <p class="spec">Teal seed at M3's medium contrast level, Roboto Flex only, column-aligned transactions</p>
+          <p class="why"><b>Dropped:</b> clear, but the most conservative of the three. Its contrast levels live on in the live dashboard's demo menu.</p>
+          <div class="actions"><a class="btn btn-outline" href="c-high-clarity.html">Open C</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site wrap">
+  <div class="row">
+    <p>Concept work for a design assignment. Not affiliated with Avaloq.</p>
+    <nav aria-label="Site"><a href="../index.html">Back to the overview</a><a href="https://carloroderos.pages.dev">Portfolio</a></nav>
+  </div>
+</footer>
+</body>
+</html>

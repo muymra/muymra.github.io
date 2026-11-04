@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Direction C · High clarity</title>
+<link rel="stylesheet" href="assets/shared.css">
+<link rel="stylesheet" href="assets/layout.css">
+<link rel="stylesheet" href="assets/tokens-c.css">
+<style>
+  /* Direction C: teal seed, Tonal Spot at M3's medium contrast level (0.5). Roboto Flex only,
+     outlined containers, a supporting-pane layout and a column-aligned transaction list. */
+  .hero { background: var(--md-sys-color-surface-container-lowest); color: var(--md-sys-color-on-surface);
+    border: 1px solid var(--md-sys-color-outline-variant); }
+  .hero-label { color: var(--md-sys-color-on-surface-variant); }
+  .hero-figure { color: var(--md-sys-color-primary); }
+  .account, .txs, .ql-list, .detail { background: var(--md-sys-color-surface-container-lowest); border: 1px solid var(--md-sys-color-outline-variant); }
+  .account, .txs, .ql-list, .detail { border-radius: var(--card-shape); }
+  .balances { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .tx-row .lead { background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface-variant); }
+  .tx-row[aria-current="true"] .lead { background: transparent; color: inherit; }
+  .side-accounts { display: contents; }
+  .account { justify-content: flex-start; padding-top: 24px; }
+  .tx-list li + li .tx-row { border-top: 1px solid var(--md-sys-color-outline-variant); }
+  .list-subheader { background: var(--md-sys-color-surface-container-low); padding: 8px 24px; margin-top: 8px; }
+  .tx-row[aria-current="true"] { box-shadow: inset 4px 0 0 var(--md-sys-color-primary); }
+  @media (max-width: 1199px) { .balances { grid-template-columns: 1fr 1fr; } .hero { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<div id="app" class="app"></div>
+<div id="live" class="vh" role="status" aria-live="polite"></div>
+<div id="snackbar" class="snackbar" hidden></div>
+<nav class="direction-switch" aria-label="Mockup directions"><span>Direction</span>
+  <a href="a-warm-paper.html">A · Warm paper</a><a href="b-expressive.html">B · Expressive</a><a href="c-high-clarity.html" aria-current="page">C · High clarity</a><a href="index.html">Overview</a></nav>
+<script src="assets/data.js"></script>
+<script>window.DIRECTION = { railMode: 'collapsed', fab: 'fab', quickLinks: 'list', filters: 'chips', txLayout: 'columns', layout: 'support' };</script>
+<script src="assets/app.js"></script>
+</body>
+</html>

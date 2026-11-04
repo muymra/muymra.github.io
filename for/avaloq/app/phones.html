@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Phone frames · Retail banking dashboard</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .phones { display: flex; gap: 32px; justify-content: center; flex-wrap: wrap; padding: 40px 0 0; }
+  figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .device { width: 432px; height: 935px; padding: 10px; border-radius: 44px; background: #191c1e; box-shadow: 0 12px 32px rgb(0 0 0 / .2); max-width: 100%; }
+  iframe { width: 412px; height: 915px; max-width: 100%; border: 0; border-radius: 34px; background: #fff; display: block; }
+  figcaption { color: var(--md-sys-color-on-surface-variant); font-size: 14px; }
+  .page-head .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="topline">
+      <a class="back" href="../index.html"><span class="icon" aria-hidden="true">arrow_back</span>Retail banking dashboard</a>
+      <a class="out" href="https://carloroderos.pages.dev">Portfolio <span class="icon" aria-hidden="true">arrow_outward</span></a>
+    </div>
+    <div class="page-head">
+      <p class="eyebrow">Live, coded</p>
+      <h1>The dashboard on a phone</h1>
+      <p class="lede">The same page as the desktop dashboard at M3's compact size, 412 by 915. A navigation bar replaces the rail, a transaction opens full screen, and editing quick links happens in a bottom sheet. Each frame is live and scrolls.</p>
+      <div class="actions"><a class="btn btn-white" href="index.html"><span class="icon" aria-hidden="true">desktop_windows</span>Open the desktop version</a></div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="phones">
+    <figure><div class="device"><iframe src="index.html?embed" title="Overview, compact"></iframe></div><figcaption>Overview</figcaption></figure>
+    <figure><div class="device"><iframe src="index.html?embed#tx=t4" title="Transaction detail, compact"></iframe></div><figcaption>Transaction detail</figcaption></figure>
+    <figure><div class="device"><iframe src="index.html?embed#edit" title="Edit quick links, compact"></iframe></div><figcaption>Edit quick links</figcaption></figure>
+  </div>
+</main>
+<footer class="site wrap">
+  <div class="row">
+    <p>Concept work for a design assignment. Not affiliated with Avaloq.</p>
+    <nav aria-label="Site"><a href="../index.html">Back to the overview</a><a href="https://carloroderos.pages.dev">Portfolio</a></nav>
+  </div>
+</footer>
+</body>
+</html>
