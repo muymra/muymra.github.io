@@ -1,11 +1,16 @@
 # Cloudflare Pages reads this from the root of the deployment. Astro copies
 # public/ into dist/ verbatim, so this file is the one that ships.
 
-# track-and-trace is published but unlinked: /prototypes renders it only when
-# ?tt is in the URL. That keeps it off the route for a visitor, and it does
-# nothing about a crawler that reaches the path from a referrer, a shared link
-# or a scan — hence the header. The work is unreleased at Trunkrs, so being
-# absent from search results is the part that matters.
+# Every prototype is published but unlinked: /prototypes embeds them only when
+# ?tt is in the URL, and otherwise asks the visitor to email Carlo for a call
+# (Carlo, 2026-12-15; track-and-trace alone was gated from 2026-09-15). The
+# flag keeps them off the route for a visitor, and it does nothing about a
+# crawler that reaches a path from a referrer, a shared link or a scan, hence
+# the headers. For track-and-trace, unreleased at Trunkrs, staying out of
+# search results matters most.
+#
+# One rule per prototype, not /prototypes/*: that pattern also matches the
+# /prototypes/ page itself, which should stay in search.
 #
 # Deliberately NOT a robots.txt Disallow: that file is public and would print
 # the path it is hiding. A response header says the same thing to a crawler
@@ -13,6 +18,12 @@
 #
 # Neither of these is access control. The files are served to anyone holding
 # the URL, and there is no gate here that a Pages Function would provide.
+/prototypes/forecast/*
+  X-Robots-Tag: noindex, nofollow
+
+/prototypes/distribution-monitoring/*
+  X-Robots-Tag: noindex, nofollow
+
 /prototypes/track-and-trace/*
   X-Robots-Tag: noindex, nofollow
 
