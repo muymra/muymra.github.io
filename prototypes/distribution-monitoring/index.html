@@ -1867,9 +1867,9 @@ function ManageStopsModal({ tour, onClose, initialView = null }) {
     if (!containerRef.current || mapRef.current) return;
     const map = window.L.map(containerRef.current, {
       center: info?.hub ?? [52.09, 5.12], zoom: 11,
-      zoomControl: false, attributionControl: false,
+      zoomControl: false,
     });
-    window.L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 19 }).addTo(map);
+    window.L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=cb1_5swv_1_f66172ad6c1698876125fd1e', { attribution: "© <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors © <a href='https://carto.com/attributions'>CARTO</a>", maxZoom: 19 }).addTo(map);
     window.L.control.zoom({ position: 'bottomright' }).addTo(map);
     mapRef.current = map;
     setTimeout(() => map.invalidateSize(), 40);
@@ -3385,7 +3385,7 @@ function MapPanel({ selectedRegion, focusTourId, onSelectRegion, onBack, onFocus
     const map = window.L.map(containerRef.current, {
       center: [51.5, 4.9], zoom: 7, zoomControl: false,
     });
-    window.L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    window.L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=cb1_5swv_1_f66172ad6c1698876125fd1e', {
       attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/">CARTO</a>',
       maxZoom: 19,
     }).addTo(map);
