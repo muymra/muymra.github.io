@@ -37,6 +37,9 @@
 /work/driver-app/*
   X-Robots-Tag: noindex, nofollow
 
+/work/track-and-trace/*
+  X-Robots-Tag: noindex, nofollow
+
 # The Avaloq design assignment is published but unlinked: reviewers get the
 # URL, and nothing on the site points to it. Same reasoning as above, and the
 # header also covers the thought-process PDF, which can't carry a meta tag.
