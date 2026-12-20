@@ -2,7 +2,7 @@
 # public/ into dist/ verbatim, so this file is the one that ships.
 
 # Every prototype is published but unlinked: /prototypes embeds them only when
-# ?tt is in the URL, and otherwise asks the visitor to email Carlo for a call
+# ?showall is in the URL, and otherwise asks the visitor to email Carlo for a call
 # (Carlo, 2026-12-15; track-and-trace alone was gated from 2026-09-15). The
 # flag keeps them off the route for a visitor, and it does nothing about a
 # crawler that reaches a path from a referrer, a shared link or a scan, hence
@@ -30,7 +30,7 @@
 /prototypes/driver-app/*
   X-Robots-Tag: noindex, nofollow
 
-# Gated case studies, behind ?tt like the prototypes (2026-12-20). The page
+# Gated case studies, behind ?showall like the prototypes (2026-12-20). The page
 # shows only its title and a call prompt without the flag, but the text is in
 # its source, so it stays out of search. The rule covers the page and its
 # frames, which sync-plates.py puts beside it rather than under /plates/.
